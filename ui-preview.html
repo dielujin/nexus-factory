@@ -532,9 +532,6 @@ const colonyPolygon=(context,points,fill,stroke,width=1)=>{
 
 function buildColonySurface(){
   const c=surfaceContext;
-  const gradient=c.createLinearGradient(0,0,0,430);
-  gradient.addColorStop(0,'#131729');gradient.addColorStop(1,'#1d2435');
-  c.fillStyle=gradient;c.fillRect(0,0,900,430);
   for(let n=0;n<100;n++){
     c.fillStyle=n%9===0?'#697994':'#414b64';
     c.fillRect((n*137.51)%900,(n*71.37)%430,n%9===0?2:1,1);
@@ -596,6 +593,7 @@ const compareReduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lastColonyFrame=-Infinity;
 function paintColony(ms){
   const c=colonyContext;
+  c.clearRect(0,0,900,430);
   c.drawImage(colonySurface,0,0);
   c.imageSmoothingQuality='high';
   for(const item of colonyModels){
@@ -612,13 +610,6 @@ function paintColony(ms){
     const w=bounds.w*scale,h=bounds.h*scale;
     c.drawImage(canvas,bounds.x,bounds.y,bounds.w,bounds.h,x-w/2,y-h,w,h);
   }
-  const current=colonyModels.find(item=>item.j===selected);
-  const caption=machines[current.id][0];
-  c.font='600 13px system-ui';c.textAlign='center';c.textBaseline='middle';
-  const w=c.measureText(caption).width+16;
-  c.fillStyle='#19273af5';c.fillRect(current.x-w/2,current.y+6,w,21);
-  c.strokeStyle='#557d8b';c.lineWidth=1;c.strokeRect(current.x-w/2,current.y+6,w,21);
-  c.fillStyle='#d3fff2';c.fillText(caption,current.x,current.y+16.5);
 }
 
 function loop(ms){if(demo.classList.contains('v2')){if(!compareReduce.matches&&ms-lastColonyFrame>65){lastColonyFrame=ms;paintColony(ms);}requestAnimationFrame(loop);return;}g.fillStyle='#17152a';g.fillRect(0,0,900,430);ids.forEach((i,j)=>{drawMachine(sprites[j],i,ms/1000);let [x,y]=pos[j];g.drawImage(sprites[j],x,y,270,184);if(j===selected){g.strokeStyle='#7ce3df';g.lineWidth=2;g.strokeRect(x+48,y+15,174,155)}g.fillStyle='#dce6f4';g.font='12px system-ui';g.textAlign='center';g.fillText(machines[i][0],x+135,y+179)});requestAnimationFrame(loop)}set(2);requestAnimationFrame(loop);</script></html>
