@@ -18,10 +18,10 @@ figure canvas{display:block}figcaption{text-align:center;font-size:.82rem;color:
 <body><main>
 <header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
 <h1>Maschinen auf der Spielkarte</h1>
-<p>Maßstabsprobe mit fünf überarbeiteten Silhouetten auf dem Kartenraster aus Version 0.22.</p>
+<p>Maßstabsprobe mit nachgeschärftem Chip-Fabrikator und Neuralassembler auf dem Kartenraster aus Version 0.22.</p>
 <div class="controls">
 <label>Sektor <select id="sector"><option>1</option><option>2</option><option selected>3</option></select></label>
-<label>Fensterbreite <select id="viewport"><option value="0">Aktuelles Fenster</option><option value="1440">1440 px</option><option value="1920">1920 px</option></select></label>
+<label>Fensterbreite <select id="viewport"><option value="0">Aktuelles Fenster</option><option value="1000">1000 px</option><option value="1440">1440 px</option><option value="1920">1920 px</option></select></label>
 <label>Kartenzoom <select id="zoom"><option value="1">100 %</option><option value="1.4">140 %</option><option value="2">200 %</option></select></label>
 <label><input id="labels" type="checkbox"> Namen anzeigen</label>
 </div>
@@ -300,20 +300,25 @@ function drawMachine(canvas,id,t) {
     plate(14,26,13,7,18,'#e5af88');lamp(...cast,2.6);
     vent(-36,25,26);break;
   }
-  case 2: { // Two exposed conveyor fingers project from the shared control housing.
+  case 2: { // Broad, open-ended green lanes with two oversized flat carriers.
     dock(134,82);
-    block(-52,-34,104,30,18,12,metal,8);
-    block(-46,-27,92,16,5,30,gunmetal,4);
-    for(const x of [-43,11]){
-      block(x,-8,30,54,9,12,dark,5);
-      plate(x+2,-5,26,47,22,'#345e60');
-      line([p(x+1,-4,23),p(x+1,43,23)],'#8dc8b9',2.1);
-      line([p(x+29,-4,23),p(x+29,43,23)],'#8dc8b9',2.1);
-      for(let n=0;n<2;n++)circuit(x+5,-3+n*23+((t*.8)%1)*4,22);
-      strut(p(x+3,44,15),p(x+27,44,15),5);
+    block(-53,-41,106,28,21,12,metal,8);
+    block(-47,-39,94,12,4,33,gunmetal,4);
+    for(const x of [-47,13]){
+      block(x,-14,33,69,9,12,dark,5);
+      plate(x+2,-11,29,62,22,'#467b71');
+      line([p(x+1,-12,23),p(x+1,53,23)],'#a5cabc',2.4);
+      line([p(x+32,-12,23),p(x+32,53,23)],'#a5cabc',2.4);
+      const y=13+pulse*5;
+      block(x+4,y,25,29,3,22,['#72c6aa','#448f78','#31685d'],3);
+      plate(x+9,y+7,15,12,26,'#2d4d62');
+      for(const pin of [0,1,2]){
+        plate(x+8+6*pin,y+1,3.8,5,26,'#f1d29a');
+        plate(x+8+6*pin,y+22,3.8,5,26,'#f1d29a');
+      }
     }
-    for(let n=0;n<5;n++)vent(-43+n*17,-4,27,2);
-    lamp(...p(40,-13,36),2.6);break;
+    vent(-36,-12,27,6);vent(9,-12,27,6);
+    lamp(...p(41,-13,34),2.6);break;
   }
   case 3: { // A heavy press stacks and seals a single multilayer processor.
     dock(108,96);
@@ -359,21 +364,26 @@ function drawMachine(canvas,id,t) {
     for(let n=0;n<3;n++)vent(-37+n*27,28,23,4);
     break;
   }
-  case 6: { // Broad neural hub with three close-set ports and a shielded vertical core.
+  case 6: { // Three raised sockets on a short, wide Y-shaped collector.
     dock(110,97);
-    block(-43,-32,86,64,15,12,gunmetal,8);
-    block(-27,-22,54,45,38,27,metal,9);
-    block(-23,-19,46,36,9,65,gunmetal,6);
-    block(-10,-12,20,23,21,74,glass,5);
-    plate(-8,-9,16,17,96,'#76bfc6');
-    for(const [x,y,z] of [[-21,-11,53],[13,-11,53],[-4,8,61]]){
-      block(x-7,y-6,14,12,16,z,gunmetal,4);
-      plate(x-5,y-4,10,8,z+17,'#528f9e');
-      lamp(...p(x,y,z+18),3);
+    block(-41,-32,82,63,15,12,gunmetal,8);
+    block(-22,-18,44,35,34,27,metal,9);
+    const trunk=p(0,0,45),junction=p(0,0,68);
+    strut(trunk,junction,21);
+    const heads=[{x:-26,y:2,z:81},{x:0,y:-11,z:99},{x:23,y:7,z:79}];
+    for(const {x,y,z} of heads){
+      const center=p(x,y,z);
+      strut(junction,[center[0],center[1]+6],10);
     }
-    const left=p(-20,23,48),right=p(20,23,48);
-    line([left,right],'#2d4d61',6);line([left,right],a,2.1);
-    vent(-15,32,23,5);break;
+    for(const {x,y,z} of heads){
+      const [u,v]=p(x,y,z);
+      poly([[u-11,v+1],[u-7,v-7],[u+6,v-8],[u+11,v-2],[u+7,v+8],[u-7,v+8]],'#537184','#b4c6cf',1.45);
+      ellipse(u,v,6.6,4.7,'#213e55','#91f3ea',2.2);
+      lamp(u,v,3.2+pulse*.45);
+    }
+    const [u,v]=p(0,18,53);
+    poly([[u-9,v],[u,v-6],[u+9,v],[u,v+7]],'#86e7df','#b7fff2',1.2);
+    vent(-16,31,24,5);break;
   }
   case 7: { // Brine ponds share a visible pumping station.
     dock(133,105);
