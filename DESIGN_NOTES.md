@@ -8,3 +8,4 @@
 - Sektorziele: Variante C (Sektorroute) vorläufig freigegeben. Vorschau in `sector-goals-preview.html`.
 - Maschinengalerie: Alle 14 Modelle nach der Prüfung in Kartengröße vorläufig freigegeben. Verbindlicher Vorschau-Stand in `alien-machines.html`; Maßstabsprobe in `maschinen-kartenmassstab.html`. Einbau ins Spiel steht aus.
 - Materialgrafiken: Vorschau in `material-preview.html` mit 24-Pixel-Vergleich vorläufig freigegeben. Elektronikfertigung: Chiprohlinge → Mikrochips.
+- Hauptoberfläche: Variante C (Produktionsdeck) mit durchgehender Koloniekarte, Fundamentmarkierung und getrennten Anzeigen für Materialausstoß und Personalstatus vorläufig freigegeben. Vorschau in `ui-preview.html`.
