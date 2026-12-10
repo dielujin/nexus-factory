@@ -1,23 +1,178 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXUS // Alien Colony Maschinen</title><style>body{margin:0;background:#141124;color:#e4e6f4;font:15px system-ui}main{max-width:1250px;margin:auto;padding:24px}h1{letter-spacing:3px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}article{background:#211e35;border:1px solid #49456a;border-radius:12px;overflow:hidden}canvas{width:100%;display:block}h3,p{margin:10px 15px}small{color:#8edcd7}h2{margin-top:32px}</style><main><h1>NEXUS // ALIEN COLONY</h1><p>Maschinengalerie · animierte Canvas-Modelle · einheitliche isometrische Perspektive</p><div id="gallery"></div></main><script>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXUS // Alien Colony Maschinen</title><style>body{margin:0;background:#141124;color:#e4e6f4;font:15px system-ui}main{max-width:1250px;margin:auto;padding:24px}h1{letter-spacing:3px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}article{background:#211e35;border:1px solid #49456a;border-radius:12px;overflow:hidden}canvas{width:100%;display:block}h3,p{margin:10px 15px}small{color:#8edcd7}h2{margin-top:32px}</style><main><h1>NEXUS // ALIEN COLONY</h1><p>Maschinengalerie · 14 Maschinen · eigene Bauformen und Arbeitsmechanismen</p><div id="gallery"></div></main><script>
 const machines=[['Plasmabohrer','Titanerz',1,'#58efdc'],['Induktionsofen','Titanbarren',1,'#ff9b65'],['Chip-Fabrikator','Mikrochips',1,'#78edb4'],['Kernassembler','Prozessorkerne',1,'#a4a4ff'],['Kristallextraktor','Quarz',2,'#d7a1ff'],['Zellfabrik','Energiezellen',2,'#f8d16e'],['Neuralassembler','KI-Module',2,'#67e9ed'],['Lithiumförderer','Lithium',3,'#b9ed91'],['Treibstofffabrik','Treibstoff',3,'#ffb477'],['Präzisionswerk','Raketenteile',3,'#a7c7ed'],['Satellitenwerk','Satelliten',3,'#8dcfff'],['Forschungslabor','Forschungspunkte',1,'#71e6ff'],['Technologiezentrum','Forschungspunkte',2,'#a8a2ff'],['Quantenlabor','Forschungspunkte',3,'#f0a2ff']];
-const gallery=document.getElementById('gallery');for(let s=1;s<=3;s++){let h=document.createElement('h2');h.textContent='Sektor '+s;gallery.append(h);let sec=document.createElement('section');gallery.append(sec);machines.forEach((m,i)=>{if(m[2]!==s)return;let a=document.createElement('article');a.innerHTML='<canvas id="m'+i+'" width="360" height="245"></canvas><h3>'+m[0]+'</h3><p><small>'+m[1]+'</small></p>';sec.append(a)})}
-function drawMachine(c,i,t){let g=c.getContext('2d'),a=machines[i][3];g.clearRect(0,0,360,245);let bg=g.createRadialGradient(180,120,10,180,120,190);bg.addColorStop(0,'#38334e');bg.addColorStop(1,'#17152a');g.fillStyle=bg;g.fillRect(0,0,360,245);const p=(x,y,z=0)=>[180+(x-y)*35,135+(x+y-3)*18-z];function poly(ps,f){g.beginPath();ps.forEach((v,j)=>j?g.lineTo(...v):g.moveTo(...v));g.closePath();g.fillStyle=f;g.fill();g.strokeStyle='#28283e';g.lineWidth=.7;g.stroke()}function line(u,v,col,w=2){g.beginPath();g.moveTo(...u);g.lineTo(...v);g.strokeStyle=col;g.lineWidth=w;g.stroke()}function box(x,y,w,d,h,z=0,top='#9999c4',l='#575a88',r='#363958'){poly([p(x,y+d,z),p(x+w,y+d,z),p(x+w,y+d,z+h),p(x,y+d,z+h)],l);poly([p(x+w,y,z),p(x+w,y+d,z),p(x+w,y+d,z+h),p(x+w,y,z+h)],r);poly([p(x,y,z+h),p(x+w,y,z+h),p(x+w,y+d,z+h),p(x,y+d,z+h)],top)}function el(x,y,z,rx,ry,col){g.beginPath();g.ellipse(...p(x,y,z),rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill()}function glow(x,y,z,r){let q=p(x,y,z),gr=g.createRadialGradient(...q,0,...q,r);gr.addColorStop(0,a+'99');gr.addColorStop(1,a+'00');g.fillStyle=gr;g.fillRect(q[0]-r,q[1]-r,r*2,r*2)}function cyl(x,y,r,h,z=8){let q=p(x,y,z),v=p(x,y,z+h);g.fillStyle='#52577f';g.fillRect(q[0]-r,v[1],r*2,h);el(x,y,z,r,r*.42,'#363957');el(x,y,z+h,r,r*.42,'#a0a4ce');el(x,y,z+h,r*.72,r*.29,a);glow(x,y,z+h,r*1.6)}function crystal(x,y,h,z=8){poly([p(x-.35,y,z),p(x,y-.2,z+h),p(x+.4,y,z)],a);poly([p(x+.4,y,z),p(x,y-.2,z+h),p(x,y+.4,z)],'#487b9f');glow(x,y,z+h*.7,24)}function dome(x,y,z,r,h){let q=p(x,y,z);g.beginPath();g.ellipse(...q,r,h,0,Math.PI,0);g.closePath();let gr=g.createLinearGradient(q[0]-r,q[1]-h,q[0]+r,q[1]);gr.addColorStop(0,'#484b80');gr.addColorStop(.48,a);gr.addColorStop(1,'#65568d');g.fillStyle=gr;g.fill();el(x,y,z,r,r*.27,'#525581');el(x,y,z+1,r*.8,r*.17,a);glow(x,y,z,40)}function beam(x,y,z,h){line(p(x,y,z),p(x,y,z+h),a,4+Math.sin(t*5));glow(x,y,z+h,22)}function ring(x,y,z,r){g.beginPath();g.ellipse(...p(x,y,z),r,r*.38,0,0,Math.PI*2);g.strokeStyle=a;g.lineWidth=3;g.stroke();let q=p(x,y,z);g.fillStyle='#fff';g.beginPath();g.arc(q[0]+Math.cos(t*2)*r,q[1]+Math.sin(t*2)*r*.38,3,0,7);g.fill()}
-for(let x=-1;x<4;x++)for(let y=-1;y<4;y++)poly([p(x,y),p(x+1,y),p(x+1,y+1),p(x,y+1)],(x+y)%2?'#484057':'#51465e');el(1.5,1.5,0,104,43,'#0005');box(0,0,3,3,8,0,'#66658e');for(let j=0;j<4;j++){el(.3+j*.8,2.85,9,3,2,a);el(2.85,.3+j*.8,9,3,2,a)}
+const gallery=document.getElementById('gallery');for(let s=1;s<=3;s++){let h=document.createElement('h2');h.textContent='Sektor '+s;gallery.append(h);let sec=document.createElement('section');gallery.append(sec);machines.forEach((m,i)=>{if(m[2]!==s)return;let a=document.createElement('article');a.innerHTML='<canvas id="m'+i+'" width="360" height="245" role="img" aria-label="'+m[0]+'"></canvas><h3>'+m[0]+'</h3><p><small>'+m[1]+'</small></p>';sec.append(a)})}
+function drawMachine(c,i,t){let g=c.getContext('2d'),a=machines[i][3];g.clearRect(0,0,360,245);let bg=g.createRadialGradient(180,120,10,180,120,190);bg.addColorStop(0,'#38334e');bg.addColorStop(1,'#17152a');g.fillStyle=bg;g.fillRect(0,0,360,245);const p=(x,y,z=0)=>[180+(x-y)*35,145+(x+y-3)*18-z];function poly(ps,f){g.beginPath();ps.forEach((v,j)=>j?g.lineTo(...v):g.moveTo(...v));g.closePath();g.fillStyle=f;g.fill();g.strokeStyle='#28283e';g.lineWidth=.7;g.stroke()}function line(u,v,col,w=2){g.beginPath();g.moveTo(...u);g.lineTo(...v);g.strokeStyle=col;g.lineWidth=w;g.stroke()}function box(x,y,w,d,h,z=0,top='#9999c4',l='#575a88',r='#363958'){poly([p(x,y+d,z),p(x+w,y+d,z),p(x+w,y+d,z+h),p(x,y+d,z+h)],l);poly([p(x+w,y,z),p(x+w,y+d,z),p(x+w,y+d,z+h),p(x+w,y,z+h)],r);poly([p(x,y,z+h),p(x+w,y,z+h),p(x+w,y+d,z+h),p(x,y+d,z+h)],top)}function el(x,y,z,rx,ry,col){g.beginPath();g.ellipse(...p(x,y,z),rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill()}function glow(x,y,z,r){let q=p(x,y,z),gr=g.createRadialGradient(...q,0,...q,r);gr.addColorStop(0,a+'99');gr.addColorStop(1,a+'00');g.fillStyle=gr;g.fillRect(q[0]-r,q[1]-r,r*2,r*2)}function cyl(x,y,r,h,z=8){let q=p(x,y,z),v=p(x,y,z+h);g.fillStyle='#52577f';g.fillRect(q[0]-r,v[1],r*2,h);el(x,y,z,r,r*.42,'#363957');el(x,y,z+h,r,r*.42,'#a0a4ce');el(x,y,z+h,r*.72,r*.29,a);glow(x,y,z+h,r*1.6)}function crystal(x,y,h,z=8){poly([p(x-.35,y,z),p(x,y-.2,z+h),p(x+.4,y,z)],a);poly([p(x+.4,y,z),p(x,y-.2,z+h),p(x,y+.4,z)],'#487b9f');glow(x,y,z+h*.7,24)}function path(points,color){g.beginPath();points.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=color;g.fill()}
+function dot([x,y],r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+for(let x=-.5;x<3.5;x++)for(let y=-.5;y<3.5;y++)poly([p(x,y),p(x+1,y),p(x+1,y+1),p(x,y+1)],(x+y)%2?'#433d55':'#4a425b');
+el(1.5,1.5,0,92,34,'#0005');
+// Each machine uses its own structure and mechanism. Coordinates are isometric.
 switch(i){
-case 0:box(.4,.4,2.2,2.2,15,8);box(.6,.7,.5,.5,82,23);box(2,.7,.5,.5,82,23);box(.6,.7,1.9,.5,9,105);cyl(1.5,1.3,15,38,53);beam(1.5,1.3,22,32);crystal(.6,2.1,22);crystal(2.2,2.2,16);break;
-case 1:box(.3,.3,2.4,2.4,22,8);cyl(1.4,1.4,36,45,30);ring(1.4,1.4,48,37);cyl(2.3,.5,9,65,8);box(.4,2.4,1.5,.4,8,15,a);break;
-case 2:box(.25,.25,2.5,2.5,30,8);box(.5,.5,2,2,6,38,'#303e59');for(let j=0;j<4;j++){box(.65+j*.42,.65,.25,1.7,4,44,a);line(p(.7+j*.42,.5,49),p(.7+j*.42,2.3,49),a)}dome(1.5,1.5,48,25,20);break;
-case 3:box(.3,.3,2.4,2.4,22,8);for(let x of [.55,2.45])for(let y of [.55,2.45])cyl(x,y,9,50,8);crystal(1.5,1.5,49,35);ring(1.5,1.5,60,43);ring(1.5,1.5,75,31);break;
-case 4:box(.3,.3,2.4,2.4,12,8);crystal(.8,1.1,62,20);crystal(1.6,1.4,90,20);crystal(2.2,1.9,48,20);ring(1.5,1.5,24,55);break;
-case 5:box(.3,.3,2.4,2.4,17,8);for(let x of [.8,2.1])for(let y of [.8,2.1]){cyl(x,y,17,45,25);ring(x,y,48,18)}break;
-case 6:box(.4,.4,2.2,2.2,20,8);dome(1.5,1.5,28,58,50);for(let j=0;j<6;j++){let q=j*Math.PI/3;let x=1.5+Math.cos(q)*1.1,y=1.5+Math.sin(q)*1.1;beam(x,y,30,22);line(p(x,y,52),p(1.5,1.5,82),a,1)}el(1.5,1.5,82,8,8,a);break;
-case 7:box(.3,.3,2.4,2.4,12,8);for(let j=0;j<3;j++){cyl(.65+j*.85,1.5,12,35+j*8,20);beam(.65+j*.85,1.5,20,12)}box(.5,.4,2,.4,12,20);crystal(2.2,2.4,19);break;
-case 8:box(.2,.2,2.6,2.6,15,8);cyl(.9,1.2,26,54,23);cyl(2.1,1.5,20,42,23);line(p(.9,1.2,77),p(2.1,1.5,77),a,6);line(p(2.1,1.5,77),p(2.1,1.5,65),a,6);break;
-case 9:box(.2,.2,2.6,2.6,18,8);box(.4,.5,.35,2,57,26);box(2.25,.5,.35,2,57,26);box(.4,.5,2.2,.35,10,83);line(p(1.5,.7,83),p(1.5,1.5,50),a,5);box(.85,1.1,1.3,.8,12,26,'#d5d9eb');beam(1.5,1.5,38,12);break;
-case 10:box(.3,.3,2.4,2.4,22,8);cyl(1.5,1.5,15,33,30);box(1.2,1.2,.6,.6,25,63,'#c7c9e6');for(let x of [-.05,1.85]){box(x,1.25,1.2,.55,4,76,'#526bb4');for(let j=0;j<4;j++)line(p(x+j*.3,1.25,81),p(x+j*.3,1.8,81),a,1)}ring(1.5,1.5,42,45);break;
-case 11:box(.3,.3,2.4,2.4,22,8);dome(1.5,1.5,30,55,43);cyl(.5,.5,9,55,8);beam(.5,.5,63,12);break;
-case 12:box(.25,.25,2.5,2.5,25,8);dome(.85,1.1,33,29,30);dome(2.1,1.8,33,29,30);box(1.15,1.15,.7,.7,58,33);ring(1.5,1.5,80,30);break;
-case 13:box(.3,.3,2.4,2.4,20,8);for(let x of [.5,2.5])for(let y of [.5,2.5])cyl(x,y,10,58,8);glow(1.5,1.5,70,65);el(1.5,1.5,70,18,18,a);ring(1.5,1.5,70,55);ring(1.5,1.5,49,42);ring(1.5,1.5,91,36);break;
-}g.fillStyle='#121526';g.fillRect(128,223,104,5);g.fillStyle=a;g.fillRect(128,223,104*((t*.3+i*.09)%1),5)}
+case 0: { // Slanted drilling rig on crawler tracks.
+  box(.36,.44,.44,2.1,14,0);box(2.12,.44,.44,2.1,14,0);
+  box(.72,.72,1.42,1.65,13,14,'#738e99');
+  line(p(.85,.96,27),p(1.34,.9,96),'#879eaf',13);
+  line(p(1.34,.9,96),p(2.18,1.14,76),'#a6baca',10);
+  line(p(2.18,1.14,76),p(2.18,1.14,22),a,4);
+  cyl(2.18,1.14,9,16,40+Math.sin(t*4)*6);
+  crystal(2.38,1.52,15,0);crystal(2.53,1.85,10,0);
+  break;
+}
+case 1: { // Blast furnace with flue and molten discharge.
+  box(.7,.5,1.55,1.75,15,0,'#7c635f');
+  box(.85,.58,1.25,1.33,46,15,'#af8275','#674a56','#4a3948');
+  box(1.02,.76,.9,1,16,61,'#bf9884');
+  box(1.38,.8,.42,.48,24,77,'#8e899f');
+  box(.94,1.73,1.05,.17,18,24,'#da9a71',a,'#7e514a');
+  box(1.02,1.92,.88,.71,5,9,'#513745');
+  line(p(1.47,1.98,33),p(1.47,2.54,16),a,5+Math.sin(t*5));
+  glow(1.47,2.33,24,18);
+  break;
+}
+case 2: { // Long cleanroom with wafer lanes.
+  box(.09,.85,2.82,1.12,12,0,'#5d7b84');
+  box(.55,.95,1.66,.92,22,12,'#8fb3a7','#416b69','#304d5b');
+  box(.69,1.02,1.37,.76,3,34,'#1c4047');
+  for(let lane=0;lane<3;lane++){
+    const y=1.12+lane*.25;
+    line(p(.19,y,13),p(2.8,y,13),'#67877c',2);
+    line(p(.75,y,38),p(2,y,38),a,2);
+    box(.18+((t*.8+lane*.15)%1)*.38,y,.13,.12,3,13,'#c4f5b5');
+    box(2.33,y,.25,.13,3,13,a);
+  }
+  break;
+}
+case 3: { // Open clamshell press with a processor between its jaws.
+  box(.45,.5,2.08,1.98,14,0,'#696584');
+  box(.59,.62,.65,1.64,50,14,'#8d8cad');
+  box(.67,.75,1.51,1.42,10,62,'#9b95c1');
+  box(1.13,.91,1.21,1.1,8,21,'#625f93');
+  box(1.49,1.2,.56,.51,6,30,a);
+  const stroke=42+Math.sin(t*4)*5;
+  box(1.41,1.13,.73,.65,9,stroke,'#a5a1d3');
+  line(p(1.77,1.45,62),p(1.77,1.45,stroke+9),a,4);
+  break;
+}
+case 4: { // Open quarry, with a triangular crystal and three cutting heads.
+  for(const [x,y] of [[.46,.65],[2.25,.78],[.82,2.23]]) {
+    box(x,y,.52,.45,10,0,'#806d8e');
+    box(x+.13,y+.09,.26,.26,21,10,'#b999c2');
+    line(p(x+.26,y+.22,28),p(1.55,1.43,40),a,1.6);
+  }
+  crystal(1.55,1.43,79,0);crystal(1.93,1.67,43,0);crystal(1.26,1.81,31,0);
+  glow(1.55,1.43,51,25);
+  break;
+}
+case 5: { // A battery rack with four rectangular cells.
+  box(.33,.75,2.34,1.45,12,0,'#706954');
+  box(.44,.8,2.12,.19,65,12,'#a69b83');
+  for(let k=0;k<4;k++){
+    const x=.53+k*.52;
+    box(x,1.04,.38,.9,48,12,'#c2af7f','#695748','#52474c');
+    box(x+.05,1.94,.27,.09,32,17,'#5b5149','#3a2f36','#4d3e40');
+    const fill=7+(Math.sin(t*2+k)+1)*10;
+    box(x+.11,2.01,.14,.04,fill,19,a,a,a);
+    box(x+.1,1.36,.15,.19,5,60,'#ffe5a7');
+  }
+  break;
+}
+case 6: { // A three-armed circuit tree.
+  box(.91,.97,1.17,1.08,10,0,'#456e79');
+  box(1.32,1.36,.38,.38,56,10,'#83a7ac');
+  const tips=[[.38,.58,67],[2.32,.82,80],[1.75,2.43,56]];
+  for(const [x,y,z] of tips){
+    line(p(1.51,1.55,49),p(x,y,z),'#6b929b',8);
+    line(p(1.51,1.55,49),p(x,y,z),a,2);
+    box(x-.17,y-.17,.34,.34,9,z,'#82c4c6');
+    glow(x,y,z+9,13+Math.sin(t*3+x)*3);
+  }
+  box(1.26,1.3,.51,.51,14,66,'#a9dad8');
+  break;
+}
+case 7: { // Shallow evaporation pans under a pumping beam.
+  for(const [x,y] of [[.34,.75],[1.67,1.02]]) {
+    box(x,y,1.03,1.38,7,0,'#899675');
+    box(x+.1,y+.1,.82,1.18,1,7,'#426a65');
+    box(x+.15,y+.17,.71,.99,1,8,'#7cbe9a');
+    line(p(x+.23,y+.35+(t*.3)% .65,10),p(x+.75,y+.35+(t*.3)% .65,10),a,1.5);
+  }
+  box(.75,.49,.3,.3,35,0,'#a9b49b');
+  box(2.02,.49,.3,.3,35,0,'#a9b49b');
+  box(.69,.46,1.7,.34,8,35,'#b8c2a8');
+  line(p(1.88,.63,39),p(2.06,1.52,18),a,3);
+  break;
+}
+case 8: { // Horizontal fuel reservoir on saddles, with a filling hose.
+  box(.34,.89,2.18,1.16,12,0,'#786779');
+  box(.54,1.0,.37,1,14,12,'#a68a7f');box(1.96,1,.37,1,14,12,'#a68a7f');
+  const u=p(.57,1.49,49),v=p(2.27,1.49,49);
+  const tank=g.createLinearGradient(0,u[1]-20,0,u[1]+35);
+  tank.addColorStop(0,'#dfba9c');tank.addColorStop(.48,'#957080');tank.addColorStop(1,'#4e425e');
+  path([[u[0],u[1]-20],[v[0],v[1]-20],[v[0],v[1]+20],[u[0],u[1]+20]],tank);
+  el(.57,1.49,49,11,20,'#b5918d');el(2.27,1.49,49,11,20,'#59425b');
+  el(2.31,1.49,49,5,11,a);
+  line(p(2.29,1.5,50),p(2.49,2.26,32),'#dc937b',4);
+  line(p(2.49,2.26,32),p(2.49,2.26,12),a,3);
+  glow(2.49,2.26,14,13+Math.sin(t*3)*3);
+  break;
+}
+case 9: { // Tool arm sweeps over a part on a bench.
+  box(.48,.81,.65,.66,16,0,'#718698');
+  box(.48,1.64,1.93,.77,14,0,'#7a8a9e');
+  box(1.4,1.85,.56,.27,12,14,'#b4cbd7');
+  const pivot=p(.8,1.12,23),elbow=p(.7,1.03,73),wrist=p(1.9,1.35,57+Math.sin(t*3)*6);
+  line(pivot,elbow,'#95acc1',16);line(elbow,wrist,'#bbcadb',12);
+  for(const joint of [pivot,elbow,wrist])dot(joint,6,'#354759');
+  line(wrist,p(1.68,1.98,27),a,3);
+  glow(1.68,1.98,27,19);
+  break;
+}
+case 10: { // Satellite on a diagonal handling rail, with wide solar wings.
+  box(.55,1.37,1.88,.36,9,0,'#6f86a7');
+  box(1.25,1.23,.54,.67,33,9,'#819ab8');
+  box(1.26,1.23,.6,.6,19,42,'#d0d5e0');
+  for(const x of [.02,1.92]){
+    box(x,1.15,.99,.73,5,51,'#4366a2');
+    for(let k=1;k<=4;k++)line(p(x+k*.19,1.17,57),p(x+k*.19,1.86,57),a,1.1);
+  }
+  line(p(1.55,1.51,60),p(1.55,1.51,80),a,2);
+  dot(p(1.55,1.51,80),2+Math.sin(t*3),'#d0f0ff');
+  break;
+}
+case 11: { // Low observatory with a tilted parabolic dish.
+  box(.79,.85,1.42,1.36,20,0,'#769aa6');
+  box(1.27,1.24,.5,.5,21,20,'#8095ad');
+  const [x,y]=p(1.55,1.45,55);
+  g.save();g.translate(x,y);g.rotate(-.43);
+  g.beginPath();g.moveTo(-44,-16);g.quadraticCurveTo(-31,43,36,23);g.quadraticCurveTo(51,13,49,-16);
+  g.closePath();g.fillStyle='#648aa0';g.fill();
+  g.beginPath();g.ellipse(2,-16,47,14,0,0,Math.PI*2);g.fillStyle='#a5dce1';g.fill();
+  line([3,-11],[13,-42],'#28627a',4);dot([13,-42],4+Math.sin(t*3),a);
+  g.restore();
+  break;
+}
+case 12: { // Three terraced laboratory volumes with window bands.
+  box(.34,.41,2.3,1.91,20,0,'#7e79a1');
+  box(.36,.42,1.7,1.42,24,20,'#9e94be');
+  box(.39,.45,.98,.89,26,44,'#b7a5cf');
+  for(const [y,z,x,n] of [[2.34,12,.62,6],[1.86,32,.58,4],[1.35,55,.53,3]]){
+    for(let k=0;k<n;k++)line(p(x+k*.26,y,z),p(x+k*.26+.13,y,z),k===Math.floor(t% n)?'#f2eaff':a,3);
+  }
+  break;
+}
+case 13: { // Upright, faceted quantum chamber with a split shell.
+  box(.68,.77,1.65,1.61,12,0,'#8e73a2');
+  const [x,y]=p(1.5,1.48,58);
+  path([[x-46,y+8],[x-24,y-36],[x-5,y-46],[x-14,y-7],[x-27,y+37]],'#604b80');
+  path([[x+49,y-3],[x+24,y+42],[x+5,y+46],[x+14,y+7],[x+28,y-37]],'#9672a7');
+  line([x-24,y-36],[x-27,y+37],'#b48bb9',2);
+  line([x+28,y-37],[x+24,y+42],'#d2a4d5',2);
+  const pulse=2*Math.sin(t*3);
+  path([[x,y-23-pulse],[x+13,y],[x,y+23+pulse],[x-13,y]],a);
+  line([x,y-23-pulse],[x,y+23+pulse],'#ffe5ff',2);
+  glow(1.5,1.48,58,27+pulse);
+  break;
+}
+}
+g.fillStyle='#121526';g.fillRect(128,223,104,5);g.fillStyle=a;g.fillRect(128,223,104*((t*.3+i*.09)%1),5)}
 function loop(ms){machines.forEach((m,i)=>drawMachine(document.getElementById('m'+i),i,ms/1000));requestAnimationFrame(loop)}requestAnimationFrame(loop);
 </script></html>
