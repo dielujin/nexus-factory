@@ -23,7 +23,8 @@ input{accent-color:#99eddb}article:has(input:focus-visible){outline:2px solid #f
 <header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
 <h1>Plasmabohrer</h1><p>Alien Colony · Titanerzförderung</p>
 <fieldset><legend>Welche Bauform passt zur Kolonie?</legend><div class="grid">
-<article class="featured"><canvas width="360" height="245" role="img" aria-label="Plasmabohrer mit schwerem Fahrwerk, gebogenem Gelenkarm und schräger Strebe"></canvas><label><input type="radio" name="choice" value="E – Gelenkbohrer">E · Gelenkbohrer nach Strukturreferenz</label><p>Das breite Fahrwerk trägt einen hohen Gelenkarm. Eine schräge Strebe verbindet Arm und Unterbau.</p></article>
+<article class="featured"><canvas data-model="5" width="360" height="245" role="img" aria-label="Kantiges Gehäuse mit großem Kristallbohrkopf und einem senkrechten Laser"></canvas><label><input type="radio" name="choice" value="F – Kristallbohrer">F · Kristallbohrer</label><p>Ein großer, facettierter Kristall läuft wie ein Bohrkopf zur Spitze zu. Von dort trifft ein Laser senkrecht auf das Gestein.</p></article>
+<article><canvas data-model="4" width="360" height="245" role="img" aria-label="Plasmabohrer mit schwerem Fahrwerk, gebogenem Gelenkarm und schräger Strebe"></canvas><label><input type="radio" name="choice" value="E – Gelenkbohrer">E · Gelenkbohrer nach Strukturreferenz</label><p>Das breite Fahrwerk trägt einen hohen Gelenkarm. Eine schräge Strebe verbindet Arm und Unterbau.</p></article>
 <article><canvas width="360" height="245" role="img" aria-label="Portalbohrer mit zwei Stützen"></canvas><label><input type="radio" name="choice" value="A – Portalbohrer">A · Portalbohrer</label><p>Zwei Stützen führen den Bohrer über einer offenen Arbeitsfläche.</p></article>
 <article><canvas width="360" height="245" role="img" aria-label="Kettenbohrer mit schrägem Arbeitskopf"></canvas><label><input type="radio" name="choice" value="B – Kettenbohrer">B · Kettenbohrer</label><p>Ein niedriger Raupenkörper trägt den schräg montierten Bohrkopf.</p></article>
 <article><canvas width="360" height="245" role="img" aria-label="Kuppelbohrer mit rundem Sichtfenster"></canvas><label><input type="radio" name="choice" value="C – Kuppelbohrer">C · Kuppelbohrer</label><p>Die runde Haube fasst Antrieb und Bohrmechanik in einem Gehäuse zusammen.</p></article>
@@ -167,13 +168,69 @@ function drawMachine(canvas,id,t) {
     port(185,171);
     break;
   }
+  case 5: { // Mineral drill in an open, load-bearing chassis.
+    const prism=tone(70,167,[[0,'#e1fff5'],[.28,'#9bede0'],[.65,'#4eafbd'],[1,'#365775']]);
+    const facet=tone(78,163,[[0,'#7ad7da'],[.62,'#398b9f'],[1,'#273d62']]);
+    const metal=tone(58,190,[[0,'#e0dbd6'],[.50,'#9da5b3'],[1,'#536078']]);
+    const edge='#333d53';
+    function polygon(points,fill,stroke=edge,width=1.5){
+      path(points.map(([x,y],index)=>[index?'L':'M',x,y]).concat([['Z']]),fill,stroke,width);
+    }
+    oval(179,198,116,17,'#0c0c1a70');
+    // Rock bed sits within the foundation, under the laser.
+    polygon([[63,181],[125,158],[238,158],[298,179],[231,207],[117,207]],flank);
+    polygon([[63,181],[117,207],[231,207],[298,179],[297,192],[233,219],[116,219],[63,193]],dark);
+    polygon([[82,181],[132,164],[232,164],[277,179],[227,199],[121,199]],'#4d4a60','#818099');
+    for(const points of [[[126,179],[142,175],[153,185],[141,191]],[[207,185],[226,178],[239,183],[229,192]],[[153,194],[165,188],[174,195],[170,199]]]){
+      polygon(points,'#79768a','#3e4057');
+    }
+    // Rear braces, crossbeam and the motor that holds the crystal.
+    polygon([[91,165],[91,89],[114,59],[136,65],[116,99],[117,173]],flank);
+    polygon([[244,170],[244,83],[264,68],[277,75],[276,183]],flank);
+    polygon([[104,65],[148,44],[233,44],[270,61],[249,78],[128,82]],metal);
+    polygon([[104,65],[128,82],[249,78],[270,61],[268,75],[251,91],[128,95],[104,80]],flank);
+    polygon([[145,75],[157,62],[206,60],[223,74],[215,94],[155,96]],dark,'#b3b9c3',1.8);
+    oval(184,87,28,10,flank,'#a8b8c2');
+    oval(184,91,23,7,dark,'#b1e5dc');
+    // The tapered crystal is the drill head. Staggered bands suggest an auger.
+    polygon([[157,89],[177,81],[200,83],[216,96],[210,113],[199,132],[188,155],[181,164],[171,151],[158,130],[148,108]],prism,'#b4ece5',1.5);
+    polygon([[177,81],[184,98],[180,116],[179,139],[181,164],[171,151],[158,130],[148,108],[157,89]],facet,'#9adeda',1.1);
+    polygon([[200,83],[194,102],[190,123],[181,164],[188,155],[199,132],[210,113],[216,96]],'#317588','#73c6cd',1.1);
+    polygon([[157,89],[177,81],[200,83],[216,96],[195,104],[183,99],[162,104],[148,108]],'#aae8df','#dcfff4',1.3);
+    polygon([[148,107],[164,114],[189,112],[214,100],[210,111],[185,124],[160,125],[154,120]],'#79d7d0','#b9f3e8',1.35);
+    polygon([[155,122],[169,130],[191,126],[205,118],[199,130],[180,140],[165,138]],'#62c4c6','#a2e3dc',1.25);
+    polygon([[165,139],[178,144],[194,136],[188,149],[180,156],[175,151]],'#78d8d1','#b0ebe4',1.2);
+    highlight([['M',177,85],['L',184,98],['L',179,116]]);
+    // Foreground uprights carry the housing and leave the drill bay open.
+    polygon([[102,74],[129,89],[128,157],[143,168],[122,180],[92,168],[92,96]],metal);
+    polygon([[92,96],[104,102],[105,159],[122,169],[122,180],[92,168]],flank);
+    polygon([[241,86],[267,74],[282,89],[279,169],[249,185],[232,173],[245,161]],metal);
+    polygon([[267,74],[282,89],[279,169],[249,185],[249,171],[270,159],[271,92]],flank);
+    port(243,151);
+    lamp(108,105,3);lamp(264,104,3);
+    // Hit point, hard laser core and drifting sparks.
+    const hit=190;
+    oval(181,hit,23+pulse*3,8,'#75ead65c');
+    oval(181,hit,11,4,'#c7fff2');
+    path([['M',181,161],['L',181,hit]],null,'#74f3d37a',8+pulse*1.6);
+    path([['M',181,162],['L',181,hit]],null,'#e9fff0',2.4);
+    lamp(181,hit,3.8);
+    for(let n=0;n<7;n++){
+      const phase=(t*1.5+n*.19)%1;
+      const direction=n%2===0?1:-1;
+      const x=181+direction*phase*(10+n*4);
+      const y=188-12*Math.sin(phase*Math.PI);
+      oval(x,y,1.5-phase*.65,1.5-phase*.65,n%2?'#aaf4de':'#f0fcde');
+    }
+    break;
+  }
   }
   round(140,224,80,3,1.5,'#111628');
   round(140,224,12+68*((t*.24+id*.09)%1),3,1.5,accent);
 }
 
 const canvases=[...document.querySelectorAll('canvas')];
-function render(time){canvases.forEach((canvas,id)=>drawMachine(canvas,(id+4)%5,(time/1000)));}
+function render(time){canvases.forEach((canvas,id)=>drawMachine(canvas,Number(canvas.dataset.model ?? id-2),time/1000));}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)render(0);
 else requestAnimationFrame(function tick(time){render(time);requestAnimationFrame(tick);});
 document.querySelector('fieldset').addEventListener('change',event=>{
