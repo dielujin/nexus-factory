@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS // Maschinenlabor</title>
+  <link rel="stylesheet" href="machine-lab.css">
+  <script src="machine-lab.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>NEXUS <span>Maschinenlabor</span></h1>
+      <div class="hud" aria-label="Beispielwerte">
+        <span><b>1.250</b> Credits</span>
+        <span><b>0</b> Forschungspunkte</span>
+        <button id="settings" type="button" aria-label="Einstellungen (Vorschau)" title="Einstellungen (Vorschau)">⚙</button>
+      </div>
+    </header>
+
+    <section class="frame" aria-label="Terraforming-Kolonie">
+      <div id="viewport" tabindex="0" role="region" aria-label="Karte. Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen, Pos1 zum Zurücksetzen.">
+        <div id="world">
+          <picture class="terrain">
+            <source type="image/webp" srcset="assets/world/grundgelaende.webp">
+            <img src="assets/world/grundgelaende.png" width="1672" height="941" alt="" draggable="false">
+          </picture>
+        </div>
+      </div>
+      <div class="camera" aria-label="Kamera">
+        <button id="zoom-in" type="button" aria-label="Vergrößern" title="Vergrößern">+</button>
+        <button id="zoom-out" type="button" aria-label="Verkleinern" title="Verkleinern">−</button>
+        <button id="reset-camera" type="button" aria-label="Kamera zurücksetzen" title="Kamera zurücksetzen">↺</button>
+      </div>
+    </section>
+
+    <details class="test-area">
+      <summary>Labortests</summary>
+      <div class="tests">
+        <label>Gebäudezustände
+          <select id="preset">
+            <option value="start">Spielstart</option>
+            <option value="all">Alle freigeschaltet</option>
+            <option value="custom">Einzelzustände</option>
+          </select>
+        </label>
+        <label>Industriefilter
+          <select id="industry">
+            <option value="">Alle Industrien</option>
+            <option>Metall</option>
+            <option>Kristall</option>
+            <option>Chemie</option>
+            <option>Forschung</option>
+          </select>
+        </label>
+        <label>Grafik
+          <select id="asset"></select>
+        </label>
+        <button id="original" type="button">Originalgröße öffnen</button>
+      </div>
+      <div class="tests" id="individual" hidden>
+        <label>Gebäude
+          <select id="building"></select>
+        </label>
+        <label>Testzustand
+          <select id="building-state"></select>
+        </label>
+      </div>
+    </details>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <form method="dialog"><button class="close" aria-label="Schließen" title="Schließen">×</button></form>
+    <h2 id="panel-title"></h2>
+    <div id="panel-content"></div>
+  </dialog>
+</body>
+</html>
