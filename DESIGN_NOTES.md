@@ -1,0 +1,6 @@
+# Designentscheidungen für den Umbau
+
+- Exportstation: Kombination A und C, Vorschau export-ui-preview.html.
+- Nutzerentscheidung: Handelsverträge nicht von Anfang an verfügbar machen, sondern erst später freischalten, möglicherweise durch Forschung.
+- Vorschlag (noch nicht endgültig freigegeben): normaler Überschussexport ab Spielbeginn, Forschung Interplanetarer Handel in Sektor 2 als Freischaltung besonderer Handelsaufträge. Vertragsmechanik und Belohnungen später gemeinsam festlegen.
+- Keine Änderung am eigentlichen Spiel während der Designphase.
