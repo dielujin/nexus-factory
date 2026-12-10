@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS Factory · Sektorziele</title>
+<style>
+:root{color-scheme:dark;--bg:#100e1d;--panel:#1d192e;--line:#49415f;--ink:#f4efff;--muted:#c0b9d1;--mint:#9aefce;--gold:#ffcf91}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 75% 0%,#30254c,transparent 58%),var(--bg);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1240px,100%);margin:auto;padding:0 clamp(16px,4vw,48px) 48px}
+header,.intro,.toolbar,.foot,.goal-top,.section-head,.route-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.intro{padding:24px 0 16px;align-items:end}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.04;letter-spacing:-.05em;margin:4px 0 8px}h2{font-size:1.35rem;line-height:1.2}h3{font-size:1rem}
+.mono,.status{font:650 .75rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+.mint,.status.done,a{color:var(--mint)}.muted,small{color:var(--muted)}
+button,select{font:inherit;color:inherit;background:#28213a;border:1px solid #625477;border-radius:7px;padding:8px 12px}
+button{cursor:pointer}button:disabled{opacity:.63;cursor:default}button:hover:not(:disabled),button[aria-pressed=true]{border-color:var(--mint)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav b{color:var(--mint);margin-right:5px}nav button[aria-pressed=true],.primary{background:#1b3d38;color:#d4fff0;border-color:#629485}
+.controls label{display:flex;gap:8px;align-items:center}
+.toolbar{padding-bottom:12px;justify-content:flex-start}.controls{padding:10px 0 16px}
+.overview,.surface,.goal,.route article,details{border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.overview,.surface,details{padding:16px}.overview{margin-bottom:12px;background:linear-gradient(120deg,#302743,#1a202f)}
+.summary{min-width:min(100%,210px)}progress{display:block;width:100%;height:10px;accent-color:var(--mint);margin-top:7px}
+.goal{padding:13px 15px;min-width:0}.goal-top{align-items:baseline}.goal p{color:var(--muted);margin:5px 0}.goal strong{color:var(--ink)}
+.status.open{color:var(--gold)}
+.list{display:grid;gap:7px;margin-top:12px}.list .goal{background:#151526}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;margin-top:12px}
+.grid .goal{background:radial-gradient(ellipse at top right,#493862,transparent 66%),#18172b;border-top:2px solid #81699f;min-height:130px}
+.grid .goal:has(.done){border-top-color:#6db79d}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.route article{position:relative;padding:14px;background:radial-gradient(ellipse at 78% 12%,#443865,transparent 58%),#151426}
+.route article.current{border-color:var(--mint)}
+.route .orb{width:37px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 23%,#f0e2fa,#a084d0 30%,#3e2c57 75%);box-shadow:0 0 14px #9d7dca66;flex:none}
+.route article:nth-child(2) .orb{background:radial-gradient(circle at 30% 23%,#e0ffec,#73bbad 29%,#233f51 76%)}
+.route article:nth-child(3) .orb{background:radial-gradient(circle at 30% 23%,#ffeecc,#d89572 29%,#51334e 76%)}
+.route h3{margin:4px 0}.route-head{align-items:flex-start}
+.c-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px}.c-layout aside{border:1px solid var(--line);border-radius:8px;padding:14px;background:#151526;align-self:start}.c-layout .list{margin:0}.c-layout aside p{margin:6px 0 12px}
+.foot{margin-top:13px;justify-content:flex-start}#notice{min-height:1.55em;color:var(--mint);margin:9px 0}
+details{margin-top:17px}summary{cursor:pointer;color:var(--mint);font-weight:650}.review{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:7px 15px;padding-left:21px}
+@media(max-width:680px){.c-layout{grid-template-columns:1fr}.route article{padding:9px}.route .orb{width:25px}.route h3{font-size:.85rem}}
+@media(max-width:360px){.route{grid-template-columns:1fr}.controls{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header><strong class="mono">NEXUS <span class="mint">//</span> FACTORY</strong><span class="muted">Alien Colony · Designvorschau</span></header>
+<div class="intro"><div><p class="mono mint">Kepler IV</p><h1>Sektorziele</h1><p class="muted">Prüfe die Meilensteine deiner Kolonie und erschließe den nächsten Sektor.</p></div></div>
+<nav class="toolbar" aria-label="Ansicht wählen">
+<button data-view="a" aria-pressed="false"><b>A</b> Zielübersicht</button>
+<button data-view="b" aria-pressed="false"><b>B</b> Meilensteinkarten</button>
+<button data-view="c" aria-pressed="true"><b>C</b> Sektorroute</button>
+</nav>
+<div class="controls"><label>Demo-Startpunkt <select id="start-sector"><option value="0">Sektor 1</option><option value="1">Sektor 2</option><option value="2">Sektor 3</option></select></label>
+<button id="advance">Fortschritt simulieren</button><button id="reset">Demo zurücksetzen</button></div>
+<div id="workspace"></div>
+<p id="notice" role="status"></p>
+<p class="muted">Die Zielwerte stammen aus dem Spiel. Die Demo verwendet Beispieldaten, die beim Neuladen zurückgesetzt werden.</p>
+<details open><summary>Vorläufig freigegebene Entwürfe für die PC-Runde</summary>
+<ul class="review">
+<li><a href="alien-machines.html">Maschinen · Alien Colony</a></li>
+<li><a href="material-preview.html?v=2">Materialgrafiken</a></li>
+<li><a href="ui-preview.html">Hauptoberfläche · C</a></li>
+<li><a href="machine-ui-preview.html">Maschinenmenü · C</a></li>
+<li><a href="staff-ui-preview.html?v=2">Personal · A mit Charakteren</a></li>
+<li><a href="research-ui-preview.html?v=3">Forschung · Sternenkarte V3</a></li>
+<li><a href="export-ui-preview.html?v=2">Exportstation · A + C</a></li>
+<li><a href="expedition-ui-preview.html">Expeditionen · C</a></li>
+</ul></details>
+</main>
+<script>
+const sectors = [
+  {name:'Industrieaufbau', goals:[
+    ['Kerntechnologie',1,0,1,'Forschung abschließen'],
+    ['Gewinn pro Sekunde',60,38,12,'CR/s'],
+    ['Exportierte Materialarten',3,2,1,'Je Materialart mindestens 10 Stück exportiert'],
+    ['Prozessorkerne pro Sekunde',1,.5,.25,'Stück/s'],
+    ['Erzeugte Forschungspunkte',500,310,95,'FP']
+  ]},
+  {name:'Kolonieausbau', goals:[
+    ['Neuronale Systeme',1,0,1,'Forschung abschließen'],
+    ['Gewinn pro Sekunde',500,335,85,'CR/s'],
+    ['Exportierte Materialarten',6,4,1,'Je Materialart mindestens 10 Stück exportiert'],
+    ['KI-Module pro Sekunde',1.5,.75,.25,'Stück/s'],
+    ['Erzeugte Forschungspunkte',2500,1560,340,'FP']
+  ]},
+  {name:'Raumfahrt', goals:[
+    ['Weltraummissionen',4,0,1,'Erster Satellit, Orbitalnetz, Raumstation und Deep Space']
+  ]}
+];
+const formatter = new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+const $ = id => document.getElementById(id);
+let view = 'c';
+let sector = 0;
+let steps = 0;
+const values = () => sectors[sector].goals.map(([,target,initial,step]) => Math.min(target,initial+step*steps));
+const finished = current => current.every((value,id)=>value>=sectors[sector].goals[id][1]);
+
+function goalCards(current) {
+  return sectors[sector].goals.map(([title,target,,,hint],id)=>{
+    const value = current[id];
+    const done = value>=target;
+    const label = target===1 && id===0 && sector<2 ? (done?'Erforscht':'Ausstehend') :
+      formatter.format(value)+' / '+formatter.format(target);
+    return '<article class="goal"><div class="goal-top"><h3>'+title+'</h3><span class="mono status '+
+      (done?'done':'open')+'">'+(done?'✓ Erreicht':'Offen')+'</span></div><p>'+hint+'</p><strong>'+label+
+      '</strong><progress aria-label="'+title+'" value="'+value+'" max="'+target+'"></progress></article>';
+  }).join('');
+}
+function route(done) {
+  return '<div class="route" aria-label="Sektorroute">'+sectors.map(({name},id)=>{
+    const status = id<sector || (id===sector && done) ? 'Abgeschlossen' :
+      id===sector ? 'Aktiver Sektor' : 'Gesperrt';
+    return '<article class="'+(id===sector?'current':'')+'"><div class="route-head"><span class="mono">Sektor '+
+      (id+1)+'</span><span class="orb" aria-hidden="true"></span></div><h3>'+name+
+      '</h3><small>'+status+'</small></article>';
+  }).join('')+'</div>';
+}
+function nextAction(done) {
+  if(sector===2) return '<p>Nach der letzten Mission kannst du weiterbauen.</p>';
+  return '<p>'+(done?'Alle Ziele erreicht. Der nächste Sektor ist bereit.':'Erfülle alle Ziele, um Sektor '+(sector+2)+' zu erschließen.')+
+    '</p><button class="primary" id="expand" '+(done?'':'disabled')+'>Sektor '+(sector+2)+' erschließen</button>';
+}
+function render() {
+  const current = values();
+  const total = current.length;
+  const count = current.filter((value,id)=>value>=sectors[sector].goals[id][1]).length;
+  const done = finished(current);
+  document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
+  $('advance').disabled = done;
+  const summary = '<section class="overview section-head"><div><p class="mono mint">Sektor '+(sector+1)+
+    ' von 3</p><h2>'+sectors[sector].name+'</h2></div><div class="summary"><strong>'+count+
+    ' / '+total+' Ziele erreicht</strong><progress aria-label="Erreichte Ziele" value="'+count+'" max="'+total+'"></progress></div></section>';
+  const content = goalCards(current);
+  $('workspace').innerHTML = summary+'<section class="surface" aria-label="Sektorziele der Kolonie">'+
+    (view==='c' ? '<h2>Sektorroute</h2>'+route(done)+'<div class="c-layout"><div class="list">'+content+
+      '</div><aside><h3>'+(sector===2?'Nach den Missionen':'Nächster Sektor')+'</h3>'+nextAction(done)+'</aside></div>' :
+      '<h2>'+(view==='a'?'Zielübersicht':'Meilensteine')+'</h2><div class="'+(view==='a'?'list':'grid')+'">'+content+
+      '</div><div class="foot">'+nextAction(done)+'</div>')+'</section>';
+}
+function announce(text) { $('notice').textContent = text; }
+function resetToSelection() {
+  sector=Number($('start-sector').value);
+  steps=0;
+  render();
+  announce('Demo in Sektor '+(sector+1)+' gestartet.');
+}
+$('start-sector').addEventListener('change',resetToSelection);
+$('reset').addEventListener('click',resetToSelection);
+$('advance').addEventListener('click',()=>{
+  steps++;
+  render();
+  announce(finished(values())?'Alle Ziele in Sektor '+(sector+1)+' erreicht.':'Fortschritt aktualisiert.');
+});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button) return;
+  if(button.dataset.view) {
+    view=button.dataset.view;
+    render();
+  }
+  if(button.id==='expand' && sector<2 && finished(values())) {
+    sector++;
+    steps=0;
+    render();
+    $('advance').focus();
+    announce('Sektor '+(sector+1)+' erschlossen.');
+  }
+});
+render();
+</script>
+</body>
+</html>
