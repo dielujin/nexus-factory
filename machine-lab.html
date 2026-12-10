@@ -21,7 +21,10 @@
     <section class="frame" aria-label="Terraforming-Kolonie">
       <div id="viewport" tabindex="0" role="region" aria-label="Karte. Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen, Pos1 zum Zurücksetzen.">
         <div id="world">
-          <img class="terrain" src="assets/world/grundgelaende.png" width="1672" height="941" alt="" draggable="false">
+          <picture class="terrain">
+            <source type="image/webp" srcset="assets/world/grundgelaende.webp">
+            <img src="assets/world/grundgelaende.png" width="1672" height="941" alt="" draggable="false">
+          </picture>
         </div>
       </div>
       <div class="camera" aria-label="Kamera">

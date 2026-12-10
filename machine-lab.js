@@ -4,20 +4,21 @@ const worldWidth = 1200;
 const worldHeight = worldWidth * 941 / 1672;
 
 // x/y mark the front of the visible foundation on the terrain, measured on the
-// 1200px reference map. anchor is the corresponding point inside the source PNG.
+// 1200px reference map. anchor and baseY align the visible base inside the PNG.
+// Each shadow footprint follows the foundation outline measured on a 250px reference.
 const machines = [
-  ['plasmabohrer', 'Plasmabohrer', 'Titanerz', 'Metall', 188, 240, 114, .49, 1191],
-  ['induktionsofen', 'Induktionsofen', 'Titanbarren', 'Metall', 313, 210, 108, .50, 1192],
-  ['plattenpresse', 'Plattenpresse', 'Titanplatten', 'Metall', 439, 176, 115, .49, 1221],
-  ['kristallextraktor', 'Kristallextraktor', 'Rohkristalle', 'Kristall', 755, 179, 110, .50, 1245],
-  ['kristallraffinerie', 'Kristallraffinerie', 'Reinkristalle', 'Kristall', 884, 217, 115, .50, 1238],
-  ['kernassembler', 'Kernassembler', 'Energiekerne', 'Kristall', 1018, 255, 113, .50, 1254],
-  ['lithiumfoerderer', 'Lithiumförderer', 'Lithiumerz', 'Chemie', 154, 463, 114, .50, 1245],
-  ['chemiewerk', 'Chemiewerk', 'Lithiumkonzentrat', 'Chemie', 282, 421, 118, .50, 1253],
-  ['elektrolytfabrik', 'Elektrolytfabrik', 'Elektrolyt', 'Chemie', 406, 471, 120, .50, 1242],
-  ['forschungslabor', 'Forschungslabor', 'Forschungspunkte', 'Forschung', 877, 460, 130, .50, 1251]
-].map(([id, name, material, industry, x, y, width, anchor, baseY]) => ({
-  id, name, material, industry, x, y, width, anchor, baseY, sourceWidth: 1254,
+  ['plasmabohrer', 'Plasmabohrer', 'Titanerz', 'Metall', 171, 247, 151, .49, 1191, '23,183 111,154 222,160 227,174 113,238 94,238 24,201'],
+  ['induktionsofen', 'Induktionsofen', 'Titanbarren', 'Metall', 322, 217, 142, .50, 1192, '17,170 115,141 220,153 232,182 138,233 121,238 110,235 17,190'],
+  ['plattenpresse', 'Plattenpresse', 'Titanplatten', 'Metall', 478, 194, 146, .49, 1221, '9,177 91,153 225,151 239,176 229,187 130,242 101,244 11,198'],
+  ['kristallextraktor', 'Kristallextraktor', 'Rohkristalle', 'Kristall', 733, 197, 144, .50, 1245, '2,195 120,166 235,167 247,182 243,200 156,242 102,248 68,245 4,218'],
+  ['kristallraffinerie', 'Kristallraffinerie', 'Reinkristalle', 'Kristall', 870, 224, 151, .50, 1238, '3,179 125,154 240,173 247,191 236,205 117,247 101,245 8,201'],
+  ['kernassembler', 'Kernassembler', 'Energiekerne', 'Kristall', 1026, 263, 147, .50, 1254, '11,189 119,155 225,161 240,191 225,207 113,249 88,246 12,211'],
+  ['lithiumfoerderer', 'Lithiumförderer', 'Lithiumerz', 'Chemie', 148, 465, 149, .50, 1245, '4,189 113,151 224,171 247,199 226,211 138,244 96,248 42,239 6,213'],
+  ['chemiewerk', 'Chemiewerk', 'Lithiumkonzentrat', 'Chemie', 288, 428, 155, .50, 1253, '4,190 104,159 232,168 246,195 231,211 111,249 83,248 7,209'],
+  ['elektrolytfabrik', 'Elektrolytfabrik', 'Elektrolyt', 'Chemie', 433, 483, 156, .50, 1242, '4,181 121,160 232,172 247,193 238,206 141,246 111,247 7,202'],
+  ['forschungslabor', 'Forschungslabor', 'Forschungspunkte', 'Forschung', 886, 476, 168, .50, 1251, '7,194 120,173 216,175 240,194 238,217 146,246 113,249 69,243 7,214']
+].map(([id, name, material, industry, x, y, width, anchor, baseY, footprint]) => ({
+  id, name, material, industry, x, y, width, anchor, baseY, footprint, sourceWidth: 1254,
   sourceHeight: 1254, src: 'assets/machines/' + id + '.png'
 }));
 const headquarters = {
@@ -155,7 +156,23 @@ function makeMarker(building) {
   const badge = document.createElement('span');
   badge.className = 'badge';
   badge.setAttribute('aria-hidden', 'true');
-  button.append(image, badge);
+  const picture = document.createElement('picture');
+  const webp = document.createElement('source');
+  webp.type = 'image/webp';
+  webp.srcset = building.src.replace(/\.png$/, '.webp');
+  picture.append(webp, image);
+
+  if (building.footprint) {
+    const shadow = document.createElement('span');
+    shadow.className = 'foundation-shadow';
+    shadow.setAttribute('aria-hidden', 'true');
+    const points = building.footprint.split(' ').map(point =>
+      point.split(',').map(value => value / 2.5 + '%').join(' ')
+    );
+    shadow.style.setProperty('--footprint', 'polygon(' + points.join(', ') + ')');
+    button.append(shadow);
+  }
+  button.append(picture, badge);
   button.addEventListener('click', event => {
     if (event.detail === 0 || !camera.dragged) openBuilding(building);
   });

@@ -39,8 +39,23 @@ button:not(.building):hover { border-color: var(--accent); background: #32274d; 
 }
 #viewport.dragging, #viewport.dragging .building { cursor: grabbing; }
 #world { width: 1200px; height: 675.36px; position: absolute; transform-origin: 0 0; }
-.terrain { display: block; width: 100%; height: 100%; pointer-events: none; }
+.terrain, .terrain img { display: block; width: 100%; height: 100%; pointer-events: none; }
 .building { position: absolute; padding: 0; border: 0; background: none; touch-action: none; }
+.foundation-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: blur(2px);
+}
+.foundation-shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #100a20b8;
+  clip-path: var(--footprint);
+  transform: translate(2px, 4px) scaleX(1.035);
+}
+.building picture { position: relative; display: block; pointer-events: none; }
 .building img { display: block; width: 100%; height: auto; pointer-events: none; }
 .building.locked img { filter: grayscale(1) brightness(.77); }
 .building:hover img, .building:focus-visible img { filter: drop-shadow(0 0 5px #dbcaff); }
