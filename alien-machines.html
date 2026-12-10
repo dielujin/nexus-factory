@@ -233,6 +233,8 @@ function drawMachine(canvas,id,t) {
     line(points,'#28374a',6);line(points,light?a:'#a1aabc',2.2);
   }
   function dock(span=110,depth=88) {
+    const x=span/2,y=depth/2;
+    poly([p(-x-4,-y+2,-2),p(x+4,-y+2,-2),p(x+6,y+5,-2),p(-x-3,y+5,-2)],'#10102077','#10102024',1);
     block(-span/2,-depth/2,span,depth,10,0,dark,12);
     block(-span/2+3,-depth/2+3,span-6,depth-6,2,10,gunmetal,10);
     for(const [x,y] of [[-span/2+10,depth/2-9],[span/2-11,depth/2-9],[span/2-11,-depth/2+9]])bolt(...p(x,y,12));
@@ -260,7 +262,6 @@ function drawMachine(canvas,id,t) {
     line([p(n*20,-69),p(n*20,69)],'#91a8c21c');
     line([p(-69,n*20),p(69,n*20)],'#91a8c21c');
   }
-  ellipse(181,189,102,19,'#10102077');
   switch(id) {
   case 1: { // A crucible feeds a cast on the lower runout table.
     dock(115,86);
@@ -367,7 +368,7 @@ function drawMachine(canvas,id,t) {
     for(const x of [-40,25])block(x,-17,13,43,21,12,gunmetal,4);
     const left=p(-45,2,47),right=p(44,2,47);
     const [lx,ly]=left,[rx,ry]=right;
-    poly([[lx,ly-22],[rx,ry-22],[rx,ry+22],[lx,ly+22]],'#7c8897',null);
+    poly([[lx,ly-22],[rx,ry-22],[rx,ry+22],[lx,ly+22]],'#7c8897','#596779');
     ellipse(lx,ly,12,22,'#acafb1','#7a8798');
     ellipse(rx,ry,12,22,'#667588','#9da8b1');
     ellipse(rx,ry,7,12,'#353f55','#a0a7b0');
