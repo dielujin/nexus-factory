@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS Factory · Vier Plasmabohrer</title>
+<title>NEXUS Factory · Plasmabohrer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#141124;color:#f1eef9;font:15px/1.5 system-ui,sans-serif}
 main{width:min(980px,100%);margin:auto;padding:20px clamp(14px,4vw,36px) 36px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #49425f;padding-bottom:14px}
 a{color:#99eddb}h1{font-size:clamp(2rem,4vw,3rem);margin:18px 0 0;letter-spacing:-.04em}p{margin:3px 0 0;color:#c4bed5}
 fieldset{padding:0;border:0;margin:13px 0 0;min-width:0}legend{padding:0;margin-bottom:8px}
+.featured{grid-column:1/-1}.featured canvas{max-width:570px;margin:auto}.featured{background:radial-gradient(ellipse at center,#37334e,#211e35 75%)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 article{position:relative;background:#211e35;border:1px solid #4d4666;border-radius:10px;overflow:hidden}
 article:has(input:checked){border-color:#99eddb;box-shadow:0 0 0 1px #99eddb}
@@ -20,8 +21,9 @@ input{accent-color:#99eddb}article:has(input:focus-visible){outline:2px solid #f
 </style></head>
 <body><main>
 <header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
-<h1>Vier Plasmabohrer</h1><p>Alien Colony · Titanerzförderung</p>
+<h1>Plasmabohrer</h1><p>Alien Colony · Titanerzförderung</p>
 <fieldset><legend>Welche Bauform passt zur Kolonie?</legend><div class="grid">
+<article class="featured"><canvas width="360" height="245" role="img" aria-label="Plasmabohrer mit schwerem Fahrwerk, gebogenem Gelenkarm und schräger Strebe"></canvas><label><input type="radio" name="choice" value="E – Gelenkbohrer">E · Gelenkbohrer nach Strukturreferenz</label><p>Das breite Fahrwerk trägt einen hohen Gelenkarm. Eine schräge Strebe verbindet Arm und Unterbau.</p></article>
 <article><canvas width="360" height="245" role="img" aria-label="Portalbohrer mit zwei Stützen"></canvas><label><input type="radio" name="choice" value="A – Portalbohrer">A · Portalbohrer</label><p>Zwei Stützen führen den Bohrer über einer offenen Arbeitsfläche.</p></article>
 <article><canvas width="360" height="245" role="img" aria-label="Kettenbohrer mit schrägem Arbeitskopf"></canvas><label><input type="radio" name="choice" value="B – Kettenbohrer">B · Kettenbohrer</label><p>Ein niedriger Raupenkörper trägt den schräg montierten Bohrkopf.</p></article>
 <article><canvas width="360" height="245" role="img" aria-label="Kuppelbohrer mit rundem Sichtfenster"></canvas><label><input type="radio" name="choice" value="C – Kuppelbohrer">C · Kuppelbohrer</label><p>Die runde Haube fasst Antrieb und Bohrmechanik in einem Gehäuse zusammen.</p></article>
@@ -126,13 +128,52 @@ function drawMachine(canvas,id,t) {
     lamp(184,138+pulse*5,3);
     for(let n=0;n<3;n++)round(220,102+n*9,8,2,1,'#667180');
     port(214,149);break;
+  case 4: { // Three-quarter view of a tracked carrier with an articulated drill arm.
+    const side=tone(90,202,[[0,'#939aac'],[.6,'#535c75'],[1,'#343c53']]);
+    const edge='#343849';
+    oval(181,196,86,13,'#0c0c1a70');
+    // Far track and deck are behind the arm; the closer track is drawn in front of the deck edge.
+    path([['M',132,181],['L',183,155],['C',191,151,202,151,210,155],['L',243,171],['C',253,176,253,187,245,191],['L',194,216],['C',187,219,179,217,170,213],['L',135,197],['C',127,192,126,185,132,181],['Z']],dark,edge,2);
+    path([['M',114,172],['L',170,147],['L',239,176],['L',182,202],['Z']],enamel,'#878a99',2);
+    path([['M',114,172],['L',182,202],['L',181,212],['L',117,186],['Z']],flank,edge,2);
+    path([['M',181,202],['L',239,176],['L',237,187],['L',181,214],['Z']],side,edge,2);
+    path([['M',115,176],['L',171,201],['C',181,206,182,217,174,221],['C',169,224,163,221,157,218],['L',105,194],['C',95,189,96,179,102,176],['C',106,174,111,174,115,176],['Z']],dark,'#1c2436',2);
+    for(let n=0;n<6;n++)oval(109+n*10,184+n*4.5,4.2,4.2,'#6e768a','#343e54');
+    // Foundation, offset upright and rounded elbow.
+    path([['M',147,170],['L',154,148],['L',177,136],['L',216,150],['L',215,174],['L',184,189],['Z']],flank,edge,2);
+    path([['M',153,149],['L',177,136],['L',216,150],['L',187,165],['Z']],enamel,edge,2);
+    path([['M',182,161],['L',186,126],['L',195,98],['C',199,84,199,66,188,58],['L',174,51],['C',169,48,165,42,170,37],['C',177,28,193,35,204,44],['L',219,57],['C',230,67,232,82,227,100],['L',216,138],['L',209,171],['L',189,181],['Z']],side,edge,2.4);
+    path([['M',182,161],['L',184,124],['L',196,97],['C',201,83,199,72,187,64],['L',166,52],['C',159,47,159,40,164,35],['C',170,29,181,31,190,37],['L',206,49],['C',220,60,220,75,215,95],['L',204,129],['L',199,163],['C',198,174,184,177,182,161],['Z']],enamel,edge,2.1);
+    seam([['M',205,58],['C',213,69,211,79,207,93],['L',198,120]]);
+    oval(195,70,15,17,side,'#dad0c6');
+    oval(195,70,8,9,dark,'#a6a4ab');
+    oval(193,152,11,13,side,'#b4aeb0');
+    // Short, forward-facing spindle seated in the upper joint.
+    path([['M',190,63],['C',182,58,168,56,159,55],['L',144,59],['L',134,73],['L',150,86],['L',167,77],['L',190,76],['C',196,75,196,67,190,63],['Z']],flank,edge,2);
+    path([['M',159,58],['L',149,58],['L',135,68],['L',130,77],['L',143,87],['L',159,76],['C',166,71,166,63,159,58],['Z']],enamel,edge,2);
+    path([['M',139,76],['L',124,86],['L',113,99],['L',118,105],['L',136,95],['L',149,84],['Z']],side,edge,2);
+    oval(116,102,5.5,4.8,dark,'#819d9d');
+    lamp(112,105,3+pulse*.5);
+    // Inclined actuator ties the arm mechanically into the carrier.
+    path([['M',167,156],['L',198,92]],null,'#343b50',15);
+    path([['M',167,156],['L',189,111]],null,'#a4a8b4',10);
+    path([['M',189,111],['L',198,92]],null,'#697c89',6);
+    for(let n=0;n<4;n++){
+      const x=171+n*4,y=147-n*8;
+      path([['M',x-4,y-2],['L',x+4,y+2]],null,'#4e586d',2.4);
+    }
+    oval(166,158,7,7,side,'#c7c0ba');
+    oval(198,93,6,6,side,'#c7c0ba');
+    port(185,171);
+    break;
+  }
   }
   round(140,224,80,3,1.5,'#111628');
   round(140,224,12+68*((t*.24+id*.09)%1),3,1.5,accent);
 }
 
 const canvases=[...document.querySelectorAll('canvas')];
-function render(time){canvases.forEach((canvas,id)=>drawMachine(canvas,id,time/1000));}
+function render(time){canvases.forEach((canvas,id)=>drawMachine(canvas,(id+4)%5,(time/1000)));}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)render(0);
 else requestAnimationFrame(function tick(time){render(time);requestAnimationFrame(tick);});
 document.querySelector('fieldset').addEventListener('change',event=>{
