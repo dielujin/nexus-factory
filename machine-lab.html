@@ -4,226 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NEXUS // Maschinenlabor</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --background: #101020;
-      --panel: #1b1b2f;
-      --line: #464461;
-      --accent: #85e2dc;
-      --muted: #bbbcd4;
-      font: 16px system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--background); color: #eeeff9; }
-    main { max-width: 76rem; margin: auto; padding: clamp(1rem, 3vw, 2rem); }
-    header { margin-bottom: 1.5rem; }
-    header p { margin: 0; color: var(--accent); letter-spacing: .15em; font-size: .85rem; }
-    h1 { margin: .25rem 0 0; font-size: clamp(1.8rem, 5vw, 3rem); }
-    h2 { margin: 0; font-size: 1.2rem; }
-    .controls, .details { border: 1px solid var(--line); background: var(--panel); padding: 1rem; }
-    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.5rem; margin-bottom: 1rem; }
-    label { display: grid; gap: .35rem; font-size: .86rem; color: var(--muted); }
-    select, button { font: inherit; color: #eeeff9; }
-    select { width: 100%; min-height: 2.5rem; padding: .35rem .5rem; border: 1px solid var(--line); background: #25243c; }
-    input { accent-color: var(--accent); margin: 0; min-height: 2.5rem; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem); gap: 1rem; align-items: start; }
-    .stage {
-      --sprite-size: 72px;
-      min-height: 22rem;
-      border: 1px solid var(--line);
-      background:
-        repeating-linear-gradient(27.5deg, #788cca26 0 1px, transparent 1px 28px),
-        repeating-linear-gradient(-27.5deg, #788cca26 0 1px, transparent 1px 28px),
-        radial-gradient(ellipse at 30% 20%, #263b51, #19192b 75%);
-    }
-    .map {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(142px, var(--sprite-size))), 1fr));
-      gap: .75rem;
-      padding: 1rem;
-    }
-    .machine {
-      display: grid;
-      justify-items: center;
-      align-content: end;
-      min-width: 0;
-      min-height: calc(var(--sprite-size) + 52px);
-      padding: 0 0 .25rem;
-      border: 0;
-      background: none;
-      cursor: pointer;
-    }
-    .machine:nth-child(even) { margin-top: 1.15rem; }
-    .pad { position: relative; display: grid; place-items: end center; width: 100%; padding-bottom: .45rem; }
-    .pad::before {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      width: min(100%, calc(var(--sprite-size) + 22px));
-      height: calc(var(--sprite-size) * .52 + 10px);
-      background: #49516b;
-      clip-path: polygon(50% 0, 100% 44%, 100% 56%, 50% 100%, 0 56%, 0 44%);
-    }
-    .pad img { position: relative; display: block; width: var(--sprite-size); height: auto; }
-    .machine:hover .pad::before, .machine[aria-pressed="true"] .pad::before { background: var(--accent); }
-    .machine-name { background: #17192c; padding: .2rem .4rem; font-size: .82rem; overflow-wrap: anywhere; }
-    .machine[aria-pressed="true"] .machine-name { color: var(--accent); }
-    .original { max-height: 68vh; overflow: auto; }
-    .original img { display: block; width: var(--sprite-size); height: auto; }
-    .details label { margin-bottom: 1rem; }
-    dl { margin-bottom: 0; }
-    dt { color: var(--muted); font-size: .84rem; }
-    dd { margin: .2rem 0 .85rem; }
-    dd:last-child { margin-bottom: 0; }
-    [hidden] { display: none; }
-    @media (max-width: 48rem) {
-      .layout { grid-template-columns: minmax(0, 1fr); }
-      .details { grid-row: 1; }
-    }
-  </style>
+  <link rel="stylesheet" href="machine-lab.css">
+  <script src="machine-lab.js" defer></script>
 </head>
 <body>
   <main>
     <header>
-      <p>NEXUS // FACTORY</p>
-      <h1>Maschinenlabor</h1>
+      <h1>NEXUS <span>Maschinenlabor</span></h1>
+      <div class="hud" aria-label="Beispielwerte">
+        <span><b>1.250</b> Credits</span>
+        <span><b>0</b> Forschungspunkte</span>
+        <button id="settings" type="button" aria-label="Einstellungen (Vorschau)" title="Einstellungen (Vorschau)">⚙</button>
+      </div>
     </header>
-    <div class="controls">
-      <label>Industriezweig
-        <select id="industry">
-          <option value="">Alle Industrien</option>
-          <option>Metall</option>
-          <option>Kristall</option>
-          <option>Chemie</option>
-          <option>Forschung</option>
-        </select>
-      </label>
-      <label>Ansicht
-        <select id="view">
-          <option value="game">Spielgröße · Testgelände</option>
-          <option value="original">Originalgröße · Einzelansicht</option>
-        </select>
-      </label>
-      <label for="zoom">Zoom <output id="zoom-value" for="zoom">100 %</output>
-        <input id="zoom" type="range" min="50" max="200" step="25" value="100">
-      </label>
-    </div>
 
-    <div class="layout">
-      <section class="stage" aria-label="Isometrisches Testgelände">
-        <div class="map" id="map"></div>
-        <div class="original" id="original" tabindex="0" role="region" aria-label="Originalgrafik, horizontal und vertikal scrollbar" hidden>
-          <img id="original-image" width="1254" height="1254" alt="">
+    <section class="frame" aria-label="Terraforming-Kolonie">
+      <div id="viewport" tabindex="0" role="region" aria-label="Karte. Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen, Pos1 zum Zurücksetzen.">
+        <div id="world">
+          <img class="terrain" src="assets/world/grundgelaende.png" width="1672" height="941" alt="" draggable="false">
         </div>
-      </section>
-      <aside class="details" aria-label="Maschineninformationen">
-        <label>Maschine
-          <select id="machine"></select>
+      </div>
+      <div class="camera" aria-label="Kamera">
+        <button id="zoom-in" type="button" aria-label="Vergrößern" title="Vergrößern">+</button>
+        <button id="zoom-out" type="button" aria-label="Verkleinern" title="Verkleinern">−</button>
+        <button id="reset-camera" type="button" aria-label="Kamera zurücksetzen" title="Kamera zurücksetzen">↺</button>
+      </div>
+    </section>
+
+    <details class="test-area">
+      <summary>Labortests</summary>
+      <div class="tests">
+        <label>Gebäudezustände
+          <select id="preset">
+            <option value="start">Spielstart</option>
+            <option value="all">Alle freigeschaltet</option>
+            <option value="custom">Einzelzustände</option>
+          </select>
         </label>
-        <div aria-live="polite">
-          <h2 id="machine-name"></h2>
-          <dl>
-            <dt>Produziertes Material</dt>
-            <dd id="material"></dd>
-            <dt>Industrie</dt>
-            <dd id="machine-industry"></dd>
-          </dl>
-        </div>
-      </aside>
-    </div>
+        <label>Industriefilter
+          <select id="industry">
+            <option value="">Alle Industrien</option>
+            <option>Metall</option>
+            <option>Kristall</option>
+            <option>Chemie</option>
+            <option>Forschung</option>
+          </select>
+        </label>
+        <label>Grafik
+          <select id="asset"></select>
+        </label>
+        <button id="original" type="button">Originalgröße öffnen</button>
+      </div>
+      <div class="tests" id="individual" hidden>
+        <label>Gebäude
+          <select id="building"></select>
+        </label>
+        <label>Testzustand
+          <select id="building-state"></select>
+        </label>
+      </div>
+    </details>
   </main>
 
-  <script>
-    const machines = [
-      ['plasmabohrer', 'Plasmabohrer', 'Titanerz', 'Metall'],
-      ['induktionsofen', 'Induktionsofen', 'Titanbarren', 'Metall'],
-      ['plattenpresse', 'Plattenpresse', 'Titanplatten', 'Metall'],
-      ['kristallextraktor', 'Kristallextraktor', 'Rohkristalle', 'Kristall'],
-      ['kristallraffinerie', 'Kristallraffinerie', 'Reinkristalle', 'Kristall'],
-      ['kernassembler', 'Kernassembler', 'Energiekerne', 'Kristall'],
-      ['lithiumfoerderer', 'Lithiumförderer', 'Lithiumerz', 'Chemie'],
-      ['chemiewerk', 'Chemiewerk', 'Lithiumkonzentrat', 'Chemie'],
-      ['elektrolytfabrik', 'Elektrolytfabrik', 'Elektrolyt', 'Chemie'],
-      ['forschungslabor', 'Forschungslabor', 'Forschungspunkte', 'Forschung']
-    ].map(([id, name, material, industry]) => ({
-      id, name, material, industry, src: 'assets/machines/' + id + '.png'
-    }));
-
-    const get = id => document.getElementById(id);
-    const industry = get('industry');
-    const view = get('view');
-    const zoom = get('zoom');
-    const picker = get('machine');
-    const map = get('map');
-    const original = get('original');
-    const originalImage = get('original-image');
-    let selected = machines[0];
-
-    function selectMachine(machine) {
-      if (selected !== machine) original.scrollTo(0, 0);
-      selected = machine;
-      picker.value = machine.id;
-      get('machine-name').textContent = machine.name;
-      get('material').textContent = machine.material;
-      get('machine-industry').textContent = machine.industry;
-      for (const button of map.children) {
-        button.setAttribute('aria-pressed', String(button.value === machine.id));
-      }
-      if (!original.hidden) {
-        originalImage.src = machine.src;
-        originalImage.alt = machine.name;
-      }
-    }
-
-    function makeMarker(machine) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'machine';
-      button.value = machine.id;
-
-      const pad = document.createElement('span');
-      pad.className = 'pad';
-      const image = new Image(1254, 1254);
-      image.alt = '';
-      image.src = machine.src;
-      pad.append(image);
-
-      const label = document.createElement('span');
-      label.className = 'machine-name';
-      label.textContent = machine.name;
-      button.append(pad, label);
-      button.addEventListener('click', () => selectMachine(machine));
-      return button;
-    }
-
-    function filterMachines() {
-      const visible = machines.filter(machine => !industry.value || machine.industry === industry.value);
-      picker.replaceChildren(...visible.map(machine => new Option(machine.name, machine.id)));
-      map.replaceChildren(...visible.map(makeMarker));
-      selectMachine(visible.includes(selected) ? selected : visible[0]);
-    }
-
-    function updateView() {
-      const nativeSize = view.value === 'original';
-      const base = nativeSize ? 1254 : 72;
-      map.hidden = nativeSize;
-      original.hidden = !nativeSize;
-      map.parentElement.style.setProperty('--sprite-size', base * Number(zoom.value) / 100 + 'px');
-      get('zoom-value').textContent = zoom.value + ' %';
-      selectMachine(selected);
-    }
-
-    industry.addEventListener('change', filterMachines);
-    picker.addEventListener('change', () => selectMachine(machines.find(machine => machine.id === picker.value)));
-    view.addEventListener('change', () => {
-      zoom.value = 100;
-      updateView();
-    });
-    zoom.addEventListener('input', updateView);
-    filterMachines();
-    updateView();
-  </script>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <form method="dialog"><button class="close" aria-label="Schließen" title="Schließen">×</button></form>
+    <h2 id="panel-title"></h2>
+    <div id="panel-content"></div>
+  </dialog>
 </body>
 </html>

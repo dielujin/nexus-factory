@@ -1,15 +1,18 @@
-# Maschinenlabor
+# Maschinenlabor · Terraforming-Kolonie
 
-Die Vorschau lässt sich direkt über `machine-lab.html` öffnen. GitHub Pages veröffentlicht aus `main` und dem Wurzelverzeichnis. Nach Merge und Deployment lautet die öffentliche URL https://dielujin.github.io/nexus-factory/machine-lab.html.
+`machine-lab.html` öffnet die Vorschau direkt im Browser. Der bestehende [Pull Request #1](https://github.com/dielujin/nexus-factory/pull/1) enthält die Änderungen zur visuellen Freigabe. Die [GitHub-Pages-Adresse](https://dielujin.github.io/nexus-factory/machine-lab.html) wird nach Merge und Deployment verfügbar.
 
-Die zehn PNG-Dateien aus Upload-Commit `3e17a05` liegen byteidentisch unter `assets/machines/`. Die Zuordnung zu Maschine, Material und Industrie steht in `machine-lab.html`. Das Testgelände verwendet ein CSS-Raster und CSS-Stellflächen. Die PNGs behalten ihre Ausrichtung und ihr Seitenverhältnis.
+## Karte und Bedienung
 
-Bei 100 % verwendet die Spielgrößenansicht einheitlich 72 × 72 CSS-Pixel pro PNG. Der Wert orientiert sich an der nominalen Fußbreite aus der Kartenmaßstabsprobe und dem Produktionsdeck in `ui-preview.html`. Die Originalansicht zeigt die ausgewählte Maschine bei 100 % mit 1254 × 1254 CSS-Pixeln. Auf kleineren Bildschirmen ist diese Einzelansicht horizontal und vertikal scrollbar. Der Zoom reicht von 50 bis 200 %. Der Wechsel zwischen den Ansichten setzt ihn auf 100 % zurück.
+- Die Grundkarte und die Koloniezentrale aus Upload `fa2374f` liegen byteidentisch unter `assets/world/`. Die zehn Maschinen aus Upload `3e17a05` liegen byteidentisch unter `assets/machines/`.
+- Gelände und Gebäude teilen sich das 1200 Einheiten breite Koordinatensystem. Die Gebäude stehen mit ihrer sichtbaren Fundamentvorderkante auf vermessenen Punkten der Industrieflächen und des Zentralplatzes. Transparente Bildränder fließen in die Ankerpunkte ein. Die Abstände lassen Platz für spätere sichtbare Upgrades.
+- Mausrad und Kameratasten zoomen die gesamte Karte gemeinsam. Ziehen mit Maus oder einem Finger verschiebt sie innerhalb der Weltgrenzen. Per Tastatur stehen Pfeiltasten, Plus, Minus und Pos1 zur Verfügung. Gebäude lassen sich mit Tab und Eingabetaste auswählen.
+- Die Labortests enthalten Spielstart, vollständige Freischaltung, einzelne Gebäudezustände, Industriefilter und die scrollbare Originalgrößenansicht. Die Koloniezentrale bleibt als Orientierungspunkt auch bei aktivem Industriefilter sichtbar.
+- Gebäudedetails, Forschung, Mitarbeiter, galaktische Handelsbörse und Einstellungen öffnen sich als kompakte Fenster. Testzustände werden beim Neuladen zurückgesetzt. Währungen sind Beispielwerte. `index.html`, Spielmechaniken und Spielstände bleiben unverändert.
 
-## Prüfung
+## Prüfungen
 
-- In Chromium mit Playwright bei 320, 390, 768 und 1440 Pixeln Breite geprüft. Alle zehn PNGs wurden geladen und dekodiert. Alle Filter, alle Material- und Industriezuordnungen, Auswahl per Klick, Tastatur und Dropdown sowie Ansichtswechsel und Zoom funktionierten.
-- Bei 50, 100 und 200 % überlappten die Maschinen-Schaltflächen auf keiner der vier Testbreiten. Die Seite hatte auch in der Originalansicht keinen horizontalen Überlauf außerhalb der Bildfläche.
-- Desktop- und Mobilansicht anhand von Chromium-Screenshots visuell geprüft.
-- Git meldete alle zehn Bildverschiebungen als identische Umbenennungen. `index.html` und die bestehenden Vorschauseiten haben keinen Diff. Das Maschinenlabor greift auf keine Spielstände zu.
-- Die Browserprüfung deckt Chromium ab. Die unveränderten PNGs umfassen zusammen rund 20 MB.
+- Chromium und Playwright bei 1440, 768, 390 und 320 Pixeln. Alle zwölf PNGs wurden dekodiert. Alle elf Gebäude waren auswählbar. Geprüft wurden zugängliche Namen, zehn Materialzuordnungen, Spielstart, vollständige Freischaltung, Einzelzustand mit Produktionsindikator, Menüs, Filter und Originalmaße.
+- Mausrad, Kameratasten, Zurücksetzen, Tastatursteuerung und Ziehen ab einem Gebäude geprüft. Ein Ziehen öffnete kein Gebäudefenster. Die Gebäudekoordinaten blieben bei Zoom und Bewegung unverändert. Touch-Auswahl bei 390 Pixeln emuliert.
+- Spielstart und freigeschaltete Karte anhand von Chromium-Screenshots visuell geprüft. Dabei auch Fundamente, sichtbare Bildränder, Gebäudeabstände und Zugänge kontrolliert. Keine JavaScript- oder HTTP-Ladefehler in diesen Testläufen.
+- Die zwölf Original-PNGs übertragen zusammen 26,5 MB. Das Ladeereignis lag im lokalen Cloud-Test bei rund 0,26 bis 0,57 Sekunden. Ladezeiten über Mobilfunk und Verhalten auf echten Touch-Geräten wurden nicht gemessen. Die Browserprüfung deckt Chromium ab.
