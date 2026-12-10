@@ -18,7 +18,7 @@ figure canvas{display:block}figcaption{text-align:center;font-size:.82rem;color:
 <body><main>
 <header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
 <h1>Maschinen auf der Spielkarte</h1>
-<p>Maßstabsprobe mit dem Kartenraster und den Maschinenpositionen aus Version 0.22.</p>
+<p>Maßstabsprobe mit fünf überarbeiteten Silhouetten auf dem Kartenraster aus Version 0.22.</p>
 <div class="controls">
 <label>Sektor <select id="sector"><option>1</option><option>2</option><option selected>3</option></select></label>
 <label>Fensterbreite <select id="viewport"><option value="0">Aktuelles Fenster</option><option value="1440">1440 px</option><option value="1920">1920 px</option></select></label>
@@ -300,20 +300,20 @@ function drawMachine(canvas,id,t) {
     plate(14,26,13,7,18,'#e5af88');lamp(...cast,2.6);
     vent(-36,25,26);break;
   }
-  case 2: { // Parallel wafer processing lanes in a shallow cleanroom.
+  case 2: { // Two exposed conveyor fingers project from the shared control housing.
     dock(134,82);
-    block(-57,-32,110,66,11,12,gunmetal,8);
-    block(-53,-32,99,19,23,23,metal,7);
-    block(-45,-8,13,37,19,23,metal,4);
-    block(35,-7,14,36,19,23,metal,4);
-    for(let row=0;row<2;row++){
-      const y=1+row*16;
-      plate(-31,y,66,11,24,'#354658');
-      line([p(-31,y,25),p(34,y,25)],a,1.5);
-      for(let n=0;n<3;n++)circuit(-32+n*21+((t*.8+row*.36)%1)*4,y-2,24);
+    block(-52,-34,104,30,18,12,metal,8);
+    block(-46,-27,92,16,5,30,gunmetal,4);
+    for(const x of [-43,11]){
+      block(x,-8,30,54,9,12,dark,5);
+      plate(x+2,-5,26,47,22,'#345e60');
+      line([p(x+1,-4,23),p(x+1,43,23)],'#8dc8b9',2.1);
+      line([p(x+29,-4,23),p(x+29,43,23)],'#8dc8b9',2.1);
+      for(let n=0;n<2;n++)circuit(x+5,-3+n*23+((t*.8)%1)*4,22);
+      strut(p(x+3,44,15),p(x+27,44,15),5);
     }
-    for(let n=0;n<5;n++)vent(-44+n*14,-12,40,2);
-    lamp(...p(41,23,43));break;
+    for(let n=0;n<5;n++)vent(-43+n*17,-4,27,2);
+    lamp(...p(40,-13,36),2.6);break;
   }
   case 3: { // A heavy press stacks and seals a single multilayer processor.
     dock(108,96);
@@ -359,20 +359,21 @@ function drawMachine(canvas,id,t) {
     for(let n=0;n<3;n++)vent(-37+n*27,28,23,4);
     break;
   }
-  case 6: { // Three interface arms route signals into a shielded neural core.
+  case 6: { // Broad neural hub with three close-set ports and a shielded vertical core.
     dock(110,97);
-    block(-41,-33,82,66,15,12,gunmetal,8);
-    block(-16,-14,31,29,59,27,metal,7);
-    block(-12,-10,23,21,5,86,glass,4);
-    for(const [x,y,z] of [[-31,-24,68],[33,-15,75],[9,27,58]]){
-      const u=p(0,0,58),v=p(x,y,z);
-      cable([u,v],false);
-      block(x-9,y-8,18,16,10,z-5,metal,4);
-      plate(x-5,y-4,10,8,z+5,'#4d737e');
-      lamp(...p(x,y,z+6),2.5);
+    block(-43,-32,86,64,15,12,gunmetal,8);
+    block(-27,-22,54,45,38,27,metal,9);
+    block(-23,-19,46,36,9,65,gunmetal,6);
+    block(-10,-12,20,23,21,74,glass,5);
+    plate(-8,-9,16,17,96,'#76bfc6');
+    for(const [x,y,z] of [[-21,-11,53],[13,-11,53],[-4,8,61]]){
+      block(x-7,y-6,14,12,16,z,gunmetal,4);
+      plate(x-5,y-4,10,8,z+17,'#528f9e');
+      lamp(...p(x,y,z+18),3);
     }
-    front(-7,15,73,14,23);lamp(...p(0,16,62),2.5+pulse*.45);
-    vent(-27,33,23);break;
+    const left=p(-20,23,48),right=p(20,23,48);
+    line([left,right],'#2d4d61',6);line([left,right],a,2.1);
+    vent(-15,32,23,5);break;
   }
   case 7: { // Brine ponds share a visible pumping station.
     dock(133,105);
@@ -403,36 +404,36 @@ function drawMachine(canvas,id,t) {
     cable([[rx+6,ry],[rx+14,ry+4],[rx+9,ry+27],p(42,22,16)]);
     lamp(rx+5,ry,2.4);vent(-15,26,24,5);break;
   }
-  case 9: { // Captive cutting head machines a rocket truss inside an inspection bay.
+  case 9: { // One-sided milling arm reaches across an exposed rocket-part bed.
     dock(122,96);
-    block(-48,-34,96,66,14,12,gunmetal,8);
-    block(-42,-33,84,21,37,26,metal,6);
-    block(-42,-12,18,40,35,26,metal,5);
-    block(25,-12,17,40,35,26,metal,5);
-    block(-41,-29,83,27,10,61,metal,5);
-    for(let n=0;n<3;n++){
-      const x=-19+n*14;
-      strut(p(x,-2,34),p(x+13,17,37),4);
-    }
-    strut(p(-22,5,49),p(25,5,49),7);
-    const x=1+pulse*18;
-    block(x-5,2,9,10,10,46,gunmetal,2);
-    line([p(x,8,45),p(x,8,36)],a,2);
-    lamp(...p(x,8,36),2.2);vent(28,27,54,3);break;
+    block(-48,-34,96,66,12,12,gunmetal,8);
+    block(21,-26,20,20,58,24,metal,5);
+    block(13,-28,28,21,9,76,gunmetal,5);
+    const pivot=p(23,-17,79),elbow=p(-16,-9,67),head=p(-19,8,48+pulse*4);
+    strut(pivot,elbow,15);strut(elbow,head,11);
+    ellipse(...elbow,7,7,'#6187a1','#c4d2da',1.25);
+    ellipse(...elbow,3,3,'#334a63');
+    block(-35,-5,43,27,5,24,dark,4);
+    for(let n=0;n<3;n++)strut(p(-31+n*12,-1,32),p(-22+n*12,18,34),4);
+    line([head,p(-19,8,35)],a,2.4);
+    lamp(...p(-19,8,35),2.6);vent(25,-6,50,3);break;
   }
-  case 10: { // Two panel rails meet at a satellite held in a docking cradle.
+  case 10: { // Wide, unmistakably solar-panel-shaped wings on a compact mounting column.
     dock(119,94);
-    block(-40,-20,79,43,12,12,gunmetal,7);
-    block(-15,-12,30,25,36,24,metal,5);
-    block(-10,-8,20,17,18,60,metal,4);
-    for(const x of [-52,12]){
-      strut(p(0,0,61),p(x+19,0,61),5);
-      block(x,-11,41,23,4,60,gunmetal,3);
-      for(let k=0;k<5;k++)plate(x+3+k*7,-8,5.4,17,65,'#536fa9');
+    block(-30,-19,60,38,11,12,gunmetal,7);
+    block(-12,-9,24,20,28,23,metal,5);
+    block(-9,-7,18,14,16,51,metal,4);
+    for(const side of [-1,1]){
+      const start=side<0?-65:8;
+      strut(p(0,0,58),p(start+26,7,58),5);
+      block(start,-15,56,30,4,58,gunmetal,3);
+      for(let k=0;k<6;k++){
+        plate(start+3+k*8,-12,6.6,24,63,k%2===0?'#6798d5':'#506fa8');
+      }
+      line([p(start+1,-14,64),p(start+55,-14,64)],'#abc8ed',1.6);
     }
-    strut(p(1,-1,78),p(2,-1,93),4);
-    lamp(...p(2,-1,94),2.2);
-    for(const x of [-31,31])bolt(...p(x,18,25));break;
+    strut(p(1,-1,66),p(2,-1,78),4);lamp(...p(2,-1,79),2.4);
+    for(const x of [-24,24])bolt(...p(x,15,24));break;
   }
   case 11: { // Thick gimbal and bolted mount support a tilted observation dish.
     dock(102,90);
@@ -447,18 +448,20 @@ function drawMachine(canvas,id,t) {
     g.restore();
     vent(-20,25,26,5);break;
   }
-  case 12: { // A central research hub joins two smaller laboratory modules.
+  case 12: { // A broad octagonal research dome joins two low laboratory wings.
     dock(133,102);
-    block(-55,-26,43,46,25,12,metal,9);
-    block(16,-30,37,48,25,12,metal,8);
-    block(-27,-34,53,55,44,12,metal,9);
-    block(-21,-28,41,41,8,56,gunmetal,7);
-    plate(-14,-21,27,27,65,'#55727e');
-    front(-20,21,48,39,13,glass[1]);
-    for(let n=0;n<5;n++)lamp(...p(-15+n*7,21,42),1.4);
-    vent(-50,20,32,6);vent(23,18,31,5);
-    cable([p(-47,-7,39),p(-33,-7,39),p(-22,-7,48)],false);
-    cable([p(46,-8,39),p(34,-8,39),p(23,-8,48)],false);
+    block(-54,-24,42,45,22,12,metal,9);
+    block(13,-24,41,45,22,12,metal,9);
+    block(-30,-29,60,55,26,12,gunmetal,10);
+    const [u,v]=p(0,0,38);
+    ellipse(u,v,38,13,'#b3bfc9','#49596f',1.7);
+    poly([[u-35,v],[u-29,v-14],[u-11,v-27],[u+11,v-28],[u+28,v-16],[u+35,v],[u+22,v+8],[u-21,v+9]],'#53748e','#9aafbf',1.6);
+    poly([[u-29,v-14],[u-11,v-27],[u+11,v-28],[u+3,v-17],[u-21,v-7]],'#8eaab9','#b6c4ca',1);
+    line([[u-27,v+2],[u-21,v-7],[u+3,v-17],[u+11,v-28]],'#b2c7d1',1.45);
+    line([[u+3,v-17],[u+11,v+6]],'#6c8ca1',1.1);
+    line([[u-33,v+1],[u-21,v+8],[u+20,v+7],[u+34,v]],'#b2c7d1',2);
+    front(-46,21,28,22,6,glass[1]);front(20,21,28,22,6,glass[1]);
+    for(const x of [-44,-38,-32,22,28,34])lamp(...p(x,21,25),1.25);
     break;
   }
   case 13: { // Integrated containment arch and a sealed quantum well.
