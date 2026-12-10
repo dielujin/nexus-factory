@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS Factory · Vier Plasmabohrer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141124;color:#f1eef9;font:15px/1.5 system-ui,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:20px clamp(14px,4vw,36px) 36px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #49425f;padding-bottom:14px}
+a{color:#99eddb}h1{font-size:clamp(2rem,4vw,3rem);margin:18px 0 0;letter-spacing:-.04em}p{margin:3px 0 0;color:#c4bed5}
+fieldset{padding:0;border:0;margin:13px 0 0;min-width:0}legend{padding:0;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article{position:relative;background:#211e35;border:1px solid #4d4666;border-radius:10px;overflow:hidden}
+article:has(input:checked){border-color:#99eddb;box-shadow:0 0 0 1px #99eddb}
+canvas{display:block;width:100%;height:auto}
+label{display:flex;align-items:center;gap:7px;padding:8px 11px 0;font-weight:650;cursor:pointer}
+label::after{content:"";position:absolute;inset:0}
+article p{padding:0 11px 11px;font-size:.88rem}
+input{accent-color:#99eddb}article:has(input:focus-visible){outline:2px solid #ffca8d;outline-offset:3px}
+#choice{min-height:1.5em;margin-top:12px;color:#99eddb}
+@media(max-width:515px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
+<h1>Vier Plasmabohrer</h1><p>Alien Colony · Titanerzförderung</p>
+<fieldset><legend>Welche Bauform passt zur Kolonie?</legend><div class="grid">
+<article><canvas width="360" height="245" role="img" aria-label="Portalbohrer mit zwei Stützen"></canvas><label><input type="radio" name="choice" value="A – Portalbohrer">A · Portalbohrer</label><p>Zwei Stützen führen den Bohrer über einer offenen Arbeitsfläche.</p></article>
+<article><canvas width="360" height="245" role="img" aria-label="Kettenbohrer mit schrägem Arbeitskopf"></canvas><label><input type="radio" name="choice" value="B – Kettenbohrer">B · Kettenbohrer</label><p>Ein niedriger Raupenkörper trägt den schräg montierten Bohrkopf.</p></article>
+<article><canvas width="360" height="245" role="img" aria-label="Kuppelbohrer mit rundem Sichtfenster"></canvas><label><input type="radio" name="choice" value="C – Kuppelbohrer">C · Kuppelbohrer</label><p>Die runde Haube fasst Antrieb und Bohrmechanik in einem Gehäuse zusammen.</p></article>
+<article><canvas width="360" height="245" role="img" aria-label="Schachtbohrer mit sichtbarem Kolben"></canvas><label><input type="radio" name="choice" value="D – Schachtbohrer">D · Schachtbohrer</label><p>Ein breiter Standfuß trägt den kompakten Turm mit sichtbarem Kolben.</p></article>
+</div></fieldset><p id="choice" role="status">Die Auswahl dient zum Vergleich auf dieser Seite.</p>
+</main><script>
+function drawMachine(canvas,id,t) {
+  const g=canvas.getContext('2d');
+  const accent='#6ee7d5';
+  function path(commands,fill,stroke,width=1) {
+    g.beginPath();
+    for(const [op,...coordinates] of commands){
+      if(op==='M')g.moveTo(...coordinates);
+      if(op==='L')g.lineTo(...coordinates);
+      if(op==='C')g.bezierCurveTo(...coordinates);
+      if(op==='Z')g.closePath();
+    }
+    if(fill){g.fillStyle=fill;g.fill();}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
+  }
+  function tone(y0,y1,stops) {
+    const paint=g.createLinearGradient(0,y0,21,y1);
+    stops.forEach(([at,color])=>paint.addColorStop(at,color));
+    return paint;
+  }
+  const enamel=tone(70,180,[[0,'#e1d8cc'],[.46,'#bbb1a7'],[.79,'#89868a'],[1,'#515366']]);
+  const flank=tone(115,193,[[0,'#92919b'],[.75,'#525569'],[1,'#383d51']]);
+  const dark=tone(85,163,[[0,'#354454'],[.61,'#232a3d'],[1,'#465766']]);
+  function round(x,y,w,h,r,fill,stroke) {
+    g.beginPath();g.roundRect(x,y,w,h,r);
+    g.fillStyle=fill;g.fill();
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}
+  }
+  function oval(x,y,rx,ry,fill,stroke) {
+    g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+    g.fillStyle=fill;g.fill();
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}
+  }
+  function lamp(x,y,r=2) {
+    const glow=g.createRadialGradient(x,y,1,x,y,r*3.4);
+    glow.addColorStop(0,accent+'55');glow.addColorStop(1,accent+'00');
+    g.fillStyle=glow;g.fillRect(x-r*4,y-r*4,r*8,r*8);
+    oval(x,y,r,r*.75,accent);
+  }
+  function port(x,y) {
+    round(x,y,28,12,4,'#363848','#b4aca7');
+    for(let n=0;n<3;n++)round(x+4+n*4,y+3,1.3,6,.65,'#a5a6af');
+    lamp(x+22,y+6,1.65);
+  }
+  function inset(x,y,w,h) {
+    round(x,y,w,h,Math.min(w,h)*.43,dark,'#c7beb5');
+  }
+  function body(outline) {
+    oval(181,183,83,14,'#0c0c1a55');
+    g.save();g.translate(0,8);path(outline,flank,'#39384e',2);g.restore();
+    path(outline,enamel,'#413e52',2.4);
+  }
+  function seam(points) {path(points,null,'#625f6e',1.25);}
+  function highlight(points) {path(points,null,'#f1e7d8aa',1.5);}
+  const bg=g.createRadialGradient(180,116,8,180,116,195);
+  bg.addColorStop(0,'#393450');bg.addColorStop(1,'#171529');
+  g.fillStyle=bg;g.fillRect(0,0,360,245);
+  g.lineJoin='round';g.lineCap='round';
+  for(let n=-4;n<=4;n++){
+    path([['M',84+n*16,177+n*6],['L',188+n*16,137+n*6]],null,'#94a1ba13');
+    path([['M',83+n*16,160-n*6],['L',188+n*16,200-n*6]],null,'#94a1ba13');
+  }
+  const pulse=Math.sin(t*2.7);
+  switch(id) {
+  case 0: // Two enclosed uprights with a carriage crossbeam.
+    body([['M',93,160],['C',100,149,112,151,117,146],['L',121,105],['C',124,82,140,73,158,73],['L',216,68],['C',235,68,251,81,253,99],['L',254,143],['C',260,147,269,150,269,160],['C',267,179,103,188,93,168],['Z']]);
+    path([['M',140,149],['L',143,108],['C',144,97,151,91,164,91],['L',209,87],['C',224,86,232,95,232,108],['L',232,145],['C',208,152,164,157,140,149],['Z']],dark,'#d0c4b8',1.8);
+    oval(184,151,25,9,'#292e42','#74828f');
+    path([['M',152,103],['L',224,99]],null,'#8691a3',6);
+    round(172,98,28,21,6,enamel,'#535d70');
+    round(179,113,14,30+pulse*5,5,'#87969f','#4b5a68');
+    lamp(186,142+pulse*5,3);
+    seam([['M',130,115],['L',130,145]]);port(104,156);break;
+  case 1: // Low mining crawler with an inclined rotary head.
+    body([['M',90,156],['C',89,142,101,132,118,127],['L',126,100],['C',130,88,147,81,162,85],['L',195,98],['C',208,102,211,113,211,124],['L',230,130],['C',253,136,260,150,255,162],['C',246,181,114,186,95,170],['Z']]);
+    path([['M',100,152],['C',117,144,157,144,177,150],['C',188,153,190,164,179,169],['C',159,179,112,174,102,169],['C',95,165,94,156,100,152],['Z']],dark,'#b1acaa',1.3);
+    for(let n=0;n<6;n++)round(104+n*12,155+n*.43,7,10,3,'#767b86');
+    path([['M',151,101],['C',161,87,176,91,188,104],['L',227,141],['C',233,148,220,164,212,159],['L',170,137],['C',151,128,143,113,151,101],['Z']],enamel,'#665d69',2);
+    oval(166,109,11,12,dark,'#c7c1bd');
+    path([['M',211,139],['L',225,156],['L',237,160+pulse*4]],null,'#879d9c',8);
+    lamp(237,161+pulse*4,3);
+    port(119,119);break;
+  case 2: // Integrated extraction hood with a circular viewport.
+    body([['M',105,162],['C',103,151,112,148,121,140],['C',125,132,116,122,121,111],['C',126,101,143,101,154,99],['L',176,77],['C',190,64,216,62,233,74],['C',250,87,248,112,238,126],['C',232,135,237,147,249,153],['C',259,160,250,169,230,174],['C',186,182,117,181,105,162],['Z']]);
+    oval(208,103,27,29,dark,'#e1d7c8');
+    oval(208,104,19,21,'#396168','#7a9da0');
+    g.beginPath();g.ellipse(208,104,13,16,0,t*2,t*2+Math.PI*.95);g.strokeStyle=accent;g.lineWidth=3;g.stroke();
+    path([['M',204,129],['C',204,137,200,143,195,151]],null,'#566779',7);
+    oval(195,153,16,5,dark,'#bab2ad');lamp(195,149+pulse*3,2.4);
+    seam([['M',131,119],['C',142,113,157,114,169,105]]);port(134,148);break;
+  case 3: // Broad, fixed extraction column with a visible piston.
+    body([['M',101,160],['C',101,147,128,145,143,139],['C',146,132,144,124,145,109],['L',148,88],['C',150,74,163,66,177,66],['L',210,65],['C',225,67,234,79,235,95],['L',234,140],['C',240,146,257,148,260,160],['C',261,177,113,188,101,167],['Z']]);
+    path([['M',158,140],['L',157,105],['C',157,94,164,87,175,86],['L',195,85],['C',208,85,214,92,214,104],['L',211,140],['C',196,150,174,148,158,140],['Z']],dark,'#c4b9b2',1.7);
+    round(174,89,22,25,7,'#a1a7aa','#677683');
+    round(179,105,11,31+pulse*7,4,'#748e94','#465460');
+    oval(184,145,20,7,'#3f4b52','#929d9e');
+    lamp(184,138+pulse*5,3);
+    for(let n=0;n<3;n++)round(220,102+n*9,8,2,1,'#667180');
+    port(214,149);break;
+  }
+  round(140,224,80,3,1.5,'#111628');
+  round(140,224,12+68*((t*.24+id*.09)%1),3,1.5,accent);
+}
+
+const canvases=[...document.querySelectorAll('canvas')];
+function render(time){canvases.forEach((canvas,id)=>drawMachine(canvas,id,time/1000));}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)render(0);
+else requestAnimationFrame(function tick(time){render(time);requestAnimationFrame(tick);});
+document.querySelector('fieldset').addEventListener('change',event=>{
+  document.getElementById('choice').textContent='Ausgewählt: '+event.target.value;
+});
+</script></body></html>
