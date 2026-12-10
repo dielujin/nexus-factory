@@ -115,15 +115,18 @@ case 8: { // Horizontal fuel reservoir on saddles, with a filling hose.
   glow(2.49,2.26,14,13+Math.sin(t*3)*3);
   break;
 }
-case 9: { // Tool arm sweeps over a part on a bench.
-  box(.48,.81,.65,.66,16,0,'#718698');
-  box(.48,1.64,1.93,.77,14,0,'#7a8a9e');
-  box(1.4,1.85,.56,.27,12,14,'#b4cbd7');
-  const pivot=p(.8,1.12,23),elbow=p(.7,1.03,73),wrist=p(1.9,1.35,57+Math.sin(t*3)*6);
-  line(pivot,elbow,'#95acc1',16);line(elbow,wrist,'#bbcadb',12);
-  for(const joint of [pivot,elbow,wrist])dot(joint,6,'#354759');
-  line(wrist,p(1.68,1.98,27),a,3);
-  glow(1.68,1.98,27,19);
+case 9: { // Enclosed precision lathe with a horizontal workpiece.
+  box(.25,.65,2.52,1.65,11,0,'#6f829b');
+  box(.36,.67,2.29,.34,39,11,'#899eb4');
+  box(.38,1.02,.52,1.17,37,11,'#acb8c5');
+  box(2.15,1.02,.47,1.17,37,11,'#879db1');
+  box(.9,.89,1.25,1.13,5,50,'#6887a0');
+  box(.89,1.36,1.26,.34,9,24,'#5e829e');
+  box(1.05,1.27,.83,.5,6,33,'#bacfda');
+  const tool=1.2+Math.sin(t*3)*.33;
+  box(tool,1.53,.22,.49,9,41,'#95d1d8');
+  line(p(tool+.11,1.59,43),p(tool+.11,1.52,39),a,3);
+  glow(tool+.11,1.52,39,13);
   break;
 }
 case 10: { // Satellite on a diagonal handling rail, with wide solar wings.
@@ -150,26 +153,31 @@ case 11: { // Low observatory with a tilted parabolic dish.
   g.restore();
   break;
 }
-case 12: { // Three terraced laboratory volumes with window bands.
-  box(.34,.41,2.3,1.91,20,0,'#7e79a1');
-  box(.36,.42,1.7,1.42,24,20,'#9e94be');
-  box(.39,.45,.98,.89,26,44,'#b7a5cf');
-  for(const [y,z,x,n] of [[2.34,12,.62,6],[1.86,32,.58,4],[1.35,55,.53,3]]){
-    for(let k=0;k<n;k++)line(p(x+k*.26,y,z),p(x+k*.26+.13,y,z),k===Math.floor(t% n)?'#f2eaff':a,3);
+case 12: { // Three wings of a research campus around a courtyard.
+  box(.27,.44,2.48,2.13,6,0,'#514c72');
+  box(.3,.48,2.42,.51,33,6,'#a49abd');
+  box(.33,1.03,.64,1.49,18,6,'#8888ad');
+  box(2.03,1.04,.64,1.48,18,6,'#9991ba');
+  box(1.11,1.35,.76,.76,5,6,'#6a6392');
+  box(1.37,1.61,.22,.22,14,11,'#c7c5e1');
+  for(const [x,y,z,n] of [[.5,1.01,28,8],[.44,2.53,17,2],[2.14,2.53,17,2]]){
+    for(let k=0;k<n;k++)line(p(x+k*.25,y,z),p(x+k*.25+.13,y,z),k===Math.floor(t%n)?'#f2eaff':a,3);
   }
   break;
 }
-case 13: { // Upright, faceted quantum chamber with a split shell.
-  box(.68,.77,1.65,1.61,12,0,'#8e73a2');
+case 13: { // Split vertical containment wheel with a suspended core.
+  box(.62,.75,1.75,1.48,12,0,'#8e73a2');
   const [x,y]=p(1.5,1.48,58);
-  path([[x-46,y+8],[x-24,y-36],[x-5,y-46],[x-14,y-7],[x-27,y+37]],'#604b80');
-  path([[x+49,y-3],[x+24,y+42],[x+5,y+46],[x+14,y+7],[x+28,y-37]],'#9672a7');
-  line([x-24,y-36],[x-27,y+37],'#b48bb9',2);
-  line([x+28,y-37],[x+24,y+42],'#d2a4d5',2);
+  line([x-21,y+25],p(1.21,1.75,12),'#735b93',8);
+  line([x+21,y+25],p(1.86,1.21,12),'#9672a7',8);
+  for(const [start,end,color] of [[.24,2.8,'#9b77ad'],[3.28,5.84,'#bd91bd']]){
+    g.beginPath();g.ellipse(x,y,38,44,-.38,start,end);g.strokeStyle=color;g.lineWidth=11;g.stroke();
+    g.beginPath();g.ellipse(x,y,38,44,-.38,start,end);g.strokeStyle='#e2b8dc';g.lineWidth=2;g.stroke();
+  }
   const pulse=2*Math.sin(t*3);
-  path([[x,y-23-pulse],[x+13,y],[x,y+23+pulse],[x-13,y]],a);
-  line([x,y-23-pulse],[x,y+23+pulse],'#ffe5ff',2);
   glow(1.5,1.48,58,27+pulse);
+  dot([x,y],9+pulse,a);
+  dot([x-3,y-3],3,'#ffe5ff');
   break;
 }
 }
