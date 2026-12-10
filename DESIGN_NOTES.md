@@ -5,3 +5,4 @@
 - Vorschlag (noch nicht endgültig freigegeben): normaler Überschussexport ab Spielbeginn, Forschung Interplanetarer Handel in Sektor 2 als Freischaltung besonderer Handelsaufträge. Vertragsmechanik und Belohnungen später gemeinsam festlegen.
 - Keine Änderung am eigentlichen Spiel während der Designphase.
 - Expeditionen: Variante C (Kommandozentrale) vorläufig freigegeben. Vorschau in `expedition-ui-preview.html`.
+- Sektorziele: Variante C (Sektorroute) vorläufig freigegeben. Vorschau in `sector-goals-preview.html`.
