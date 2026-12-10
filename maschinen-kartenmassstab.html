@@ -18,7 +18,7 @@ figure canvas{display:block}figcaption{text-align:center;font-size:.82rem;color:
 <body><main>
 <header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
 <h1>Maschinen auf der Spielkarte</h1>
-<p>Maßstabsprobe mit nachgeschärftem Chip-Fabrikator und Neuralassembler auf dem Kartenraster aus Version 0.22.</p>
+<p>Maßstabsprobe mit überarbeiteter Treibstofffabrik auf dem Kartenraster aus Version 0.22.</p>
 <div class="controls">
 <label>Sektor <select id="sector"><option>1</option><option>2</option><option selected>3</option></select></label>
 <label>Fensterbreite <select id="viewport"><option value="0">Aktuelles Fenster</option><option value="1000">1000 px</option><option value="1440">1440 px</option><option value="1920">1920 px</option></select></label>
@@ -398,21 +398,40 @@ function drawMachine(canvas,id,t) {
     }
     break;
   }
-  case 8: { // Horizontal pressure vessel on two structural saddles.
+  case 8: { // An inset pressure vessel and enclosed pump share one steel chassis.
     dock(127,90);
-    for(const x of [-40,25])block(x,-17,13,43,21,12,gunmetal,4);
-    const left=p(-45,2,47),right=p(44,2,47);
-    const [lx,ly]=left,[rx,ry]=right;
-    poly([[lx,ly-22],[rx,ry-22],[rx,ry+22],[lx,ly+22]],'#7c8897','#596779');
-    ellipse(lx,ly,12,22,'#acafb1','#7a8798');
-    ellipse(rx,ry,12,22,'#667588','#9da8b1');
-    ellipse(rx,ry,7,12,'#353f55','#a0a7b0');
-    for(const x of [-27,25]){
-      const [u,v]=p(x,2,47);
-      line([[u-2,v-22],[u+4,v-15],[u+4,v+17],[u-2,v+22]],'#c1c6ca',4);
+    block(-52,-30,105,66,13,12,gunmetal,9);
+    // Wide seats rise directly from the chassis and surround the tank's lower edge.
+    for(const x of [-43,15]){
+      block(x,-26,21,38,19,25,metal,5);
+      block(x-1,-27,23,40,5,44,gunmetal,4);
     }
-    cable([[rx+6,ry],[rx+14,ry+4],[rx+9,ry+27],p(42,22,16)]);
-    lamp(rx+5,ry,2.4);vent(-15,26,24,5);break;
+    const [lx,ly]=p(-41,-10,50),[rx,ry]=p(36,-10,50);
+    const tank=g.createLinearGradient(0,ly-19,0,ry+18);
+    tank.addColorStop(0,'#c7c7c9');tank.addColorStop(.51,'#8e9ba8');tank.addColorStop(1,'#59677c');
+    poly([[lx,ly-17],[rx,ry-17],[rx,ry+17],[lx,ly+17]],tank,'#455368');
+    ellipse(lx,ly,10,17,'#a4a8ae','#647386',1.25);
+    ellipse(rx,ry,10,17,'#77879a','#aeb6bf',1.35);
+    ellipse(rx,ry,6,11,'#3b495d','#a0abb4');
+    for(const x of [-31,21]){
+      const [u,v]=p(x,-10,50);
+      line([[u-1,v-17],[u+6,v-10],[u+7,v+8],[u+2,v+17]],'#4e5e73',7);
+      line([[u-2,v-17],[u+5,v-10],[u+6,v+8],[u+1,v+17]],'#c0c6ca',2.2);
+    }
+    // Front pump casing matches the chassis and carries a visible service face.
+    block(-43,11,45,22,19,25,metal,5);
+    block(-40,11,39,20,4,44,gunmetal,4);
+    front(-39,33,40,29,11,'#3f4a61');
+    const [px,py]=p(-29,34,35);
+    ellipse(px,py,6,5,'#725b58','#cbb5a7',1.2);
+    ellipse(px,py,3.8,3,a,'#f1cbae',.8);
+    vent(-20,33,38,2);
+    // The lines terminate at bolted connections on the pump, tank and outlet.
+    const inlet=p(-27,13,47),tankIn=p(-26,-1,50),outlet=p(12,29,30);
+    cable([inlet,p(-27,4,47),tankIn]);
+    cable([p(-1,21,41),p(9,21,41),p(12,26,38),outlet]);
+    lamp(...inlet,2.4);bolt(...p(-38,25,49));bolt(...p(26,18,26));
+    break;
   }
   case 9: { // One-sided milling arm reaches across an exposed rocket-part bed.
     dock(122,96);
