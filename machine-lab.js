@@ -13,7 +13,7 @@ const machines = [
   ['kristallextraktor', 'Kristallextraktor', 'Rohkristalle', 'Kristall', 733, 197, 144, .50, 1245, '2,195 120,166 235,167 247,182 243,200 156,242 102,248 68,245 4,218'],
   ['kristallraffinerie', 'Kristallraffinerie', 'Reinkristalle', 'Kristall', 870, 224, 151, .50, 1238, '3,179 125,154 240,173 247,191 236,205 117,247 101,245 8,201'],
   ['kernassembler', 'Kernassembler', 'Energiekerne', 'Kristall', 1026, 263, 147, .50, 1254, '11,189 119,155 225,161 240,191 225,207 113,249 88,246 12,211'],
-  ['lithiumfoerderer', 'Lithiumförderer', 'Lithiumerz', 'Chemie', 163, 472, 149, .50, 1245, '4,189 113,151 224,171 247,199 226,211 138,244 96,248 42,239 6,213'],
+  ['lithiumfoerderer', 'Lithiumförderer', 'Lithiumerz', 'Chemie', 153, 451, 149, .50, 1245, '4,189 113,151 224,171 247,199 226,211 138,244 96,248 42,239 6,213'],
   ['chemiewerk', 'Chemiewerk', 'Lithiumkonzentrat', 'Chemie', 288, 428, 155, .50, 1253, '4,190 104,159 232,168 246,195 231,211 111,249 83,248 7,209'],
   ['elektrolytfabrik', 'Elektrolytfabrik', 'Elektrolyt', 'Chemie', 433, 483, 156, .50, 1242, '4,181 121,160 232,172 247,193 238,206 141,246 111,247 7,202'],
   ['forschungslabor', 'Forschungslabor', 'Forschungspunkte', 'Forschung', 886, 476, 168, .50, 1251, '7,194 120,173 216,175 240,194 238,217 146,246 113,249 69,243 7,214']
