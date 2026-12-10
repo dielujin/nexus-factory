@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS Factory · Maschinenmaßstab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8e9f4;background:#141124;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1200px,100%);margin:auto;padding:16px clamp(14px,4vw,48px) 36px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #49425f;padding-bottom:14px}
+a{color:#99eddb}h1{font-size:clamp(2rem,4vw,3rem);margin:18px 0 0;letter-spacing:-.04em}h2{font-size:1.28rem;margin:0 0 10px}p{margin:3px 0 0;color:#c6c3d8}
+.controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:15px 0 8px}
+label{display:flex;align-items:center;gap:7px} select{font:inherit;color:inherit;background:#262239;border:1px solid #665b7d;border-radius:6px;padding:6px 9px}input{accent-color:#99eddb}select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffcc93;outline-offset:3px}
+section{margin-top:15px;padding:13px;border:1px solid #4b455e;border-radius:9px;background:#1a192a}
+.map-scroll{overflow:auto;background:#111522;border-radius:6px;padding:6px}#map{display:block;max-width:none;height:auto}
+#models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:7px}
+figure{margin:0;min-width:0;padding:7px 4px;display:grid;justify-items:center;align-content:center;min-height:91px;border:1px solid #45435b;border-radius:6px;background:#222337}
+figure canvas{display:block}figcaption{text-align:center;font-size:.82rem;color:#c6c3d8}
+#measure{font-size:.87rem;color:#a6e8d9}
+</style></head>
+<body><main>
+<header><strong>NEXUS // FACTORY</strong><a href="alien-machines.html">Maschinengalerie</a></header>
+<h1>Maschinen auf der Spielkarte</h1>
+<p>Maßstabsprobe mit dem Kartenraster und den Maschinenpositionen aus Version 0.22.</p>
+<div class="controls">
+<label>Sektor <select id="sector"><option>1</option><option>2</option><option selected>3</option></select></label>
+<label>Fensterbreite <select id="viewport"><option value="0">Aktuelles Fenster</option><option value="1440">1440 px</option><option value="1920">1920 px</option></select></label>
+<label>Kartenzoom <select id="zoom"><option value="1">100 %</option><option value="1.4">140 %</option><option value="2">200 %</option></select></label>
+<label><input id="labels" type="checkbox"> Namen anzeigen</label>
+</div>
+<p id="measure" role="status"></p>
+<section><h2>Koloniekarte</h2><div class="map-scroll"><canvas id="map" width="900" height="430" role="img" aria-label="Isometrische Koloniekarte mit Maschinen"></canvas></div></section>
+<section><h2>Alle 14 im Größenvergleich</h2><div id="models"></div></section>
+<p>Die neuen Grafiken sind auf die vorhandenen Maschinenfundamente skaliert. Die Vorschau zeigt einen festen Animationsmoment.</p>
+</main><script>
+const machines=[['Plasmabohrer','Titanerz',1,'#58efdc'],['Induktionsofen','Titanbarren',1,'#ff9b65'],['Chip-Fabrikator','Mikrochips',1,'#78edb4'],['Kernassembler','Prozessorkerne',1,'#a4a4ff'],['Kristallextraktor','Quarz',2,'#d7a1ff'],['Zellfabrik','Energiezellen',2,'#f8d16e'],['Neuralassembler','KI-Module',2,'#67e9ed'],['Lithiumförderer','Lithium',3,'#b9ed91'],['Treibstofffabrik','Treibstoff',3,'#ffb477'],['Präzisionswerk','Raketenteile',3,'#a7c7ed'],['Satellitenwerk','Satelliten',3,'#8dcfff'],['Forschungslabor','Forschungspunkte',1,'#71e6ff'],['Technologiezentrum','Forschungspunkte',2,'#a8a2ff'],['Quantenlabor','Forschungspunkte',3,'#f0a2ff']];
+function drawDrill(canvas,t) {
+  const g=canvas.getContext('2d');
+  const accent='#6ee7d5';
+  function path(commands,fill,stroke,width=1) {
+    g.beginPath();
+    for(const [op,...coordinates] of commands){
+      if(op==='M')g.moveTo(...coordinates);
+      if(op==='L')g.lineTo(...coordinates);
+      if(op==='C')g.bezierCurveTo(...coordinates);
+      if(op==='Z')g.closePath();
+    }
+    if(fill){g.fillStyle=fill;g.fill();}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
+  }
+  function tone(y0,y1,stops) {
+    const paint=g.createLinearGradient(0,y0,21,y1);
+    stops.forEach(([at,color])=>paint.addColorStop(at,color));
+    return paint;
+  }
+  const enamel=tone(70,180,[[0,'#e1d8cc'],[.46,'#bbb1a7'],[.79,'#89868a'],[1,'#515366']]);
+  const flank=tone(115,193,[[0,'#92919b'],[.75,'#525569'],[1,'#383d51']]);
+  const dark=tone(85,163,[[0,'#354454'],[.61,'#232a3d'],[1,'#465766']]);
+  function round(x,y,w,h,r,fill,stroke) {
+    g.beginPath();g.roundRect(x,y,w,h,r);
+    g.fillStyle=fill;g.fill();
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}
+  }
+  function oval(x,y,rx,ry,fill,stroke) {
+    g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+    g.fillStyle=fill;g.fill();
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}
+  }
+  function lamp(x,y,r=2) {
+    const glow=g.createRadialGradient(x,y,1,x,y,r*3.4);
+    glow.addColorStop(0,accent+'55');glow.addColorStop(1,accent+'00');
+    g.fillStyle=glow;g.fillRect(x-r*4,y-r*4,r*8,r*8);
+    oval(x,y,r,r*.75,accent);
+  }
+  function port(x,y) {
+    round(x,y,28,12,4,'#363848','#b4aca7');
+    for(let n=0;n<3;n++)round(x+4+n*4,y+3,1.3,6,.65,'#a5a6af');
+    lamp(x+22,y+6,1.65);
+  }
+  function inset(x,y,w,h) {
+    round(x,y,w,h,Math.min(w,h)*.43,dark,'#c7beb5');
+  }
+  function body(outline) {
+    oval(181,183,83,14,'#0c0c1a55');
+    g.save();g.translate(0,8);path(outline,flank,'#39384e',2);g.restore();
+    path(outline,enamel,'#413e52',2.4);
+  }
+  function seam(points) {path(points,null,'#625f6e',1.25);}
+  function highlight(points) {path(points,null,'#f1e7d8aa',1.5);}
+  const bg=g.createRadialGradient(180,116,8,180,116,195);
+  bg.addColorStop(0,'#393450');bg.addColorStop(1,'#171529');
+  
+  g.lineJoin='round';g.lineCap='round';
+  for(let n=-4;n<=4;n++){
+    path([['M',84+n*16,177+n*6],['L',188+n*16,137+n*6]],null,'#94a1ba13');
+    path([['M',83+n*16,160-n*6],['L',188+n*16,200-n*6]],null,'#94a1ba13');
+  }
+  const pulse=Math.sin(t*2.7);
+  { // Mineral drill in an open, load-bearing chassis.
+    const prism=tone(70,167,[[0,'#e1fff5'],[.28,'#9bede0'],[.65,'#4eafbd'],[1,'#365775']]);
+    const facet=tone(78,163,[[0,'#7ad7da'],[.62,'#398b9f'],[1,'#273d62']]);
+    const metal=tone(58,190,[[0,'#e0dbd6'],[.50,'#9da5b3'],[1,'#536078']]);
+    const edge='#303749';
+    const bevel=tone(70,200,[[0,'#e6e1d9'],[.46,'#b1b8c2'],[1,'#768194']]);
+    const graphite=tone(70,200,[[0,'#576175'],[.72,'#3b455b'],[1,'#293348']]);
+    function fastener(x,y,r=1.8){
+      oval(x,y,r+1,r+.55,'#354054');
+      oval(x-.25,y-.25,r,r*.75,'#adb5c2');
+      path([['M',x-r*.45,y],['L',x+r*.25,y-.15]],null,'#48566a',.6);
+    }
+    function polygon(points,fill,stroke=edge,width=1.5){
+      path(points.map(([x,y],index)=>[index?'L':'M',x,y]).concat([['Z']]),fill,stroke,width);
+    }
+    oval(179,198,116,17,'#0c0c1a70');
+    // Rock bed sits within the foundation, under the laser.
+    polygon([[63,181],[125,158],[238,158],[298,179],[231,207],[117,207]],flank);
+    polygon([[63,181],[117,207],[231,207],[298,179],[297,192],[233,219],[116,219],[63,193]],dark);
+    polygon([[82,181],[132,164],[232,164],[277,179],[227,199],[121,199]],'#4d4a60','#818099');
+    polygon([[68,187],[117,209],[231,209],[291,184],[291,189],[232,215],[116,215],[68,193]],graphite,'#566379',.75);
+    for(const [x,y,h] of [[117,178,4],[133,173,5],[147,185,4],[155,193,2],[218,183,5],[234,176,3],[245,184,3],[210,192,2],[127,188,2],[201,181,2]]){
+      polygon([[x-5,y],[x-3,y-h],[x+3,y-h-1],[x+6,y],[x+2,y+2]],'#746d83','#49475b',.75);
+      polygon([[x-3,y-h],[x+3,y-h-1],[x+2,y],[x-5,y]],'#a59bad','#6a6479',.65);
+    }
+    for(const [x,y] of [[122,201],[226,201],[82,182],[278,180]])fastener(x,y,1.3);
+    // Rear braces, crossbeam and the motor that holds the crystal.
+    polygon([[91,165],[91,89],[114,59],[136,65],[116,99],[117,173]],flank);
+    polygon([[244,170],[244,83],[264,68],[277,75],[276,183]],flank);
+    polygon([[104,65],[148,44],[233,44],[270,61],[249,78],[128,82]],metal);
+    polygon([[104,65],[128,82],[249,78],[270,61],[268,75],[251,91],[128,95],[104,80]],flank);
+    polygon([[111,65],[149,48],[231,48],[258,61],[249,66],[229,55],[153,55],[121,69]],bevel,'#9b9faa',.75);
+    polygon([[128,84],[150,83],[147,87],[129,89]],'#172638','#778599',.75);
+    polygon([[226,82],[250,80],[247,85],[227,87]],'#172638','#778599',.75);
+    for(let n=0;n<4;n++){
+      path([['M',131+n*4,87],['L',133+n*4,84]],null,'#89a4af',1);
+      path([['M',230+n*4,85],['L',232+n*4,82]],null,'#89a4af',1);
+    }
+    for(const [x,y] of [[125,64],[245,60],[132,80],[245,77]])fastener(x,y,1.35);
+    polygon([[145,75],[157,62],[206,60],[223,74],[215,94],[155,96]],dark,'#b3b9c3',1.8);
+    oval(184,87,28,10,flank,'#a8b8c2');
+    oval(184,91,23,7,dark,'#b1e5dc');
+    // The tapered crystal is the drill head. Staggered bands suggest an auger.
+    polygon([[157,89],[177,81],[200,83],[216,96],[210,113],[199,132],[188,155],[181,164],[171,151],[158,130],[148,108]],prism,'#b4ece5',1.5);
+    polygon([[177,81],[184,98],[180,116],[179,139],[181,164],[171,151],[158,130],[148,108],[157,89]],facet,'#9adeda',1.1);
+    polygon([[200,83],[194,102],[190,123],[181,164],[188,155],[199,132],[210,113],[216,96]],'#317588','#73c6cd',1.1);
+    polygon([[157,89],[177,81],[200,83],[216,96],[195,104],[183,99],[162,104],[148,108]],'#aae8df','#dcfff4',1.3);
+    polygon([[148,107],[164,114],[189,112],[214,100],[210,111],[185,124],[160,125],[154,120]],'#79d7d0','#b9f3e8',1.35);
+    polygon([[155,122],[169,130],[191,126],[205,118],[199,130],[180,140],[165,138]],'#62c4c6','#a2e3dc',1.25);
+    polygon([[165,139],[178,144],[194,136],[188,149],[180,156],[175,151]],'#78d8d1','#b0ebe4',1.2);
+    // Three retaining shoes overlap the root so it reads as mounted inside the collar.
+    path([['M',155,88],['C',163,79,192,77,212,87]],null,'#4e6777',6);
+    path([['M',156,87],['C',171,81,192,79,211,87]],null,'#b7c5c9',1.45);
+    polygon([[152,88],[162,85],[165,94],[157,99],[153,96]],metal);
+    polygon([[176,83],[188,82],[189,90],[181,94],[177,90]],metal);
+    polygon([[201,85],[211,89],[214,97],[207,101],[203,95]],metal);
+    for(const [x,y] of [[157,91],[182,86],[208,92]])fastener(x,y,1.15);
+    highlight([['M',164,101],['L',184,99],['L',179,111]]);
+    highlight([['M',166,128],['L',180,132],['L',193,128]]);
+    highlight([['M',175,146],['L',181,150],['L',188,146]]);
+    path([['M',172,105],['L',163,114],['L',174,122]],null,'#cdfff166',.9);
+    path([['M',189,111],['L',184,123],['L',192,129]],null,'#c9fff470',.9);
+    // Foreground uprights carry the housing and leave the drill bay open.
+    polygon([[102,74],[129,89],[128,157],[143,168],[122,180],[92,168],[92,96]],metal);
+    polygon([[92,96],[104,102],[105,159],[122,169],[122,180],[92,168]],flank);
+    polygon([[241,86],[267,74],[282,89],[279,169],[249,185],[232,173],[245,161]],metal);
+    polygon([[267,74],[282,89],[279,169],[249,185],[249,171],[270,159],[271,92]],flank);
+    for(const [x,y,dir] of [[105,111,1],[265,110,-1]]){
+      polygon([[x,y],[x+11*dir,y+3],[x+10*dir,y+35],[x,y+39]],graphite,'#8e98a5',.9);
+      polygon([[x+2*dir,y+4],[x+8*dir,y+6],[x+7*dir,y+30],[x+2*dir,y+33]],'#58697d','#26354a',.7);
+      path([['M',x+4*dir,y+9],['L',x+4*dir,y+26]],null,'#92c4c6',1.2);
+      fastener(x+3*dir,y+3,1.25);
+      fastener(x+3*dir,y+34,1.25);
+    }
+    polygon([[93,165],[106,155],[121,165],[124,176],[113,182],[93,173]],graphite,'#626f86');
+    polygon([[240,166],[251,160],[268,162],[276,171],[250,185],[237,176]],graphite,'#626f86');
+    for(const [x,y] of [[102,170],[119,173],[245,172],[265,170]])fastener(x,y,1.6);
+    port(246,149);
+    lamp(108,105,2.1);lamp(264,104,2.1);
+    // Hit point, hard laser core and drifting sparks.
+    const hit=190;
+    oval(181,hit,21,8,'#2b2c40','#a49aaf');
+    oval(181,hit,17+pulse*2,6,'#64dbc577');
+    for(const [x,y] of [[163,183],[199,184],[204,193],[163,196]]){
+      const dx=x-181,dy=y-hit;
+      path([['M',181+dx*.53,hit+dy*.53],['L',181+dx*.81+2,hit+dy*.78-1],['L',x,y]],null,'#bfded7',.65);
+    }
+    oval(181,hit,8,3.3,'#c7fff2');
+    path([['M',181,161],['L',181,hit]],null,'#74f3d37a',8+pulse*1.6);
+    path([['M',181,162],['L',181,hit]],null,'#e9fff0',2.4);
+    lamp(181,hit,3.8);
+    for(let n=0;n<7;n++){
+      const phase=(t*1.5+n*.19)%1;
+      const direction=n%2===0?1:-1;
+      const x=181+direction*phase*(10+n*4);
+      const y=188-12*Math.sin(phase*Math.PI);
+      oval(x,y,1.5-phase*.65,1.5-phase*.65,n%2?'#aaf4de':'#f0fcde');
+    }
+  }
+}
+
+
+function drawMachine(canvas,id,t) {
+  if(id===0){drawDrill(canvas,t);return;}
+  const g=canvas.getContext('2d');
+  const a=machines[id][3];
+  const pulse=Math.sin(t*3);
+  const metal=['#c7c9cd','#8995a8','#69768c'];
+  const gunmetal=['#8491a6','#586780','#424f68'];
+  const dark=['#4b596e','#37445c','#293449'];
+  const glass=['#537080','#385064','#293c52'];
+  const copper=['#c3a497','#927c82','#655e71'];
+  function poly(points,fill,edge='#303a4d',w=1.2) {
+    g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=edge;g.lineWidth=w;g.stroke();
+  }
+  function line(points,color,width=1) {
+    g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    g.strokeStyle=color;g.lineWidth=width;g.stroke();
+  }
+  function ellipse(x,y,rx,ry,fill,stroke=null,w=1) {
+    g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=fill;g.fill();
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke();}
+  }
+  function lamp(x,y,r=2) {
+    const bloom=g.createRadialGradient(x,y,0,x,y,4*r);
+    bloom.addColorStop(0,a+'65');bloom.addColorStop(1,a+'00');
+    ellipse(x,y,4*r,4*r,bloom);ellipse(x,y,r,r*.75,a);
+  }
+  function bolt(x,y) {
+    ellipse(x,y,2,1.8,'#465368');ellipse(x-.25,y-.35,1,1,'#c4cbd0');
+  }
+  // World axes meet at the center of the build tile. Vertical surfaces share one light direction.
+  const p=(x,y,z=0)=>[180+(x-y)*.84,156+(x+y)*.37-z];
+  function block(x,y,w,d,h,z=0,paint=metal,bevel=4) {
+    const c=Math.min(bevel,w*.25,d*.25);
+    const plan=[[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+d-c],[x+w-c,y+d],[x+c,y+d],[x,y+d-c],[x,y+c]];
+    const top=plan.map(([u,v])=>p(u,v,z+h)),low=plan.map(([u,v])=>p(u,v,z));
+    for(const k of [2,3,4,5,6]){
+      poly([top[k],top[k+1],low[k+1],low[k]],k<4?paint[2]:paint[1]);
+    }
+    poly(top,paint[0]);
+    if(h>=10)line([top[2],top[3],top[4],top[5]],'#d9dce04f',1);
+  }
+  function plate(x,y,w,d,z,color=a) {
+    poly([p(x,y,z),p(x+w,y,z),p(x+w,y+d,z),p(x,y+d,z)],color,'#2d3749',.8);
+  }
+  function front(x,y,z,w,h,color='#2d394d'){
+    poly([p(x,y,z),p(x+w,y,z),p(x+w,y,z-h),p(x,y,z-h)],color,'#48566d',.8);
+  }
+  function vent(x,y,z,n=4) {
+    front(x-2,y,z+2,n*4+4,7);
+    for(let i=0;i<n;i++)line([p(x+i*4,y,z),p(x+i*4,y,z-3)],'#aab6c2',1);
+  }
+  function strut(u,v,w=10) {
+    line([u,v],'#30394d',w+3);line([u,v],'#8795a8',w);line([[u[0]-1,u[1]-1],[v[0]-1,v[1]-1]],'#c4cdd35c',1.4);
+  }
+  function drum(x,y,z,rx,h,cap='#8290a1',core=null) {
+    const [u,v]=p(x,y,z), top=v-h, ry=rx*.38;
+    poly([[u-rx,top],[u+rx,top],[u+rx,v],[u+rx*.72,v+ry*.75],[u,v+ry],[u-rx*.72,v+ry*.75],[u-rx,v]],'#657387');
+    ellipse(u,top,rx,ry,cap,'#39465c',1.4);
+    if(core)ellipse(u,top,rx*.74,ry*.68,core,'#bac8cf');
+    line([[u-rx+3,top+ry],[u-rx+3,v]],'#b2bdc859',1.2);
+  }
+  function cable(points,light=true){
+    line(points,'#28374a',6);line(points,light?a:'#a1aabc',2.2);
+  }
+  function dock(span=110,depth=88) {
+    const x=span/2,y=depth/2;
+    poly([p(-x-4,-y+2,-2),p(x+4,-y+2,-2),p(x+6,y+5,-2),p(-x-3,y+5,-2)],'#10102077','#10102024',1);
+    block(-span/2,-depth/2,span,depth,10,0,dark,12);
+    block(-span/2+3,-depth/2+3,span-6,depth-6,2,10,gunmetal,10);
+    for(const [x,y] of [[-span/2+10,depth/2-9],[span/2-11,depth/2-9],[span/2-11,-depth/2+9]])bolt(...p(x,y,12));
+  }
+  function shard(x,y,h,w,z=12) {
+    const [u,v]=p(x,y,z);
+    poly([[u-w,v],[u-w*.66,v-h*.64],[u+2,v-h],[u+w*.66,v-h*.48],[u+w,v],[u,v+4]],'#8f8cbb','#dbc4e8');
+    poly([[u+2,v-h],[u+2,v+3],[u+w,v],[u+w*.66,v-h*.48]],'#5a668b','#9c9bcb',.8);
+    line([[u-w*.66,v-h*.64],[u+2,v-h],[u+2,v+3]],'#ebc9fa',1.2);
+  }
+  function circuit(x,y,z,core=false) {
+    const w=core?33:19,d=core?30:17;
+    block(x,y,w,d,core?5:3,z,['#4d8c84','#386959','#2d534d'],3);
+    const top=z+(core?5:3);
+    for(let k=0;k<4;k++){
+      plate(x+2+k*(w-5)/4,y+1,2.4,3.8,top,'#d7c99b');
+      plate(x+2+k*(w-5)/4,y+d-5,2.4,3.8,top,'#d7c99b');
+    }
+    block(x+w*.28,y+d*.25,w*.44,d*.5,core?3:2,top,['#9caec0','#536c89','#374961'],2);
+  }
+  const sky=g.createRadialGradient(180,112,9,180,118,191);
+  sky.addColorStop(0,'#393450');sky.addColorStop(1,'#171529');
+  g.lineCap='round';g.lineJoin='round';
+  switch(id) {
+  case 1: { // A crucible feeds a cast on the lower runout table.
+    dock(115,86);
+    block(-43,-30,73,55,20,12,copper,9);
+    drum(-11,-9,32,31,34,'#a9a0a9','#d18a63');
+    drum(-11,-9,66,23,11,'#aa9b9e','#f6ad71');
+    block(21,-26,13,16,61,24,gunmetal,3);
+    block(19,-28,17,20,7,85,metal,4);
+    const outlet=p(7,24,38),cast=p(18,36,19);
+    strut(outlet,cast,13);cable([outlet,cast]);
+    block(7,24,28,12,5,12,gunmetal,3);
+    plate(14,26,13,7,18,'#e5af88');lamp(...cast,2.6);
+    vent(-36,25,26);break;
+  }
+  case 2: { // Parallel wafer processing lanes in a shallow cleanroom.
+    dock(134,82);
+    block(-57,-32,110,66,11,12,gunmetal,8);
+    block(-53,-32,99,19,23,23,metal,7);
+    block(-45,-8,13,37,19,23,metal,4);
+    block(35,-7,14,36,19,23,metal,4);
+    for(let row=0;row<2;row++){
+      const y=1+row*16;
+      plate(-31,y,66,11,24,'#354658');
+      line([p(-31,y,25),p(34,y,25)],a,1.5);
+      for(let n=0;n<3;n++)circuit(-32+n*21+((t*.8+row*.36)%1)*4,y-2,24);
+    }
+    for(let n=0;n<5;n++)vent(-44+n*14,-12,40,2);
+    lamp(...p(41,23,43));break;
+  }
+  case 3: { // A heavy press stacks and seals a single multilayer processor.
+    dock(108,96);
+    block(-45,-33,90,68,14,12,gunmetal,9);
+    block(-36,-30,18,24,66,26,metal,4);
+    block(20,-30,18,24,66,26,metal,4);
+    block(-37,-31,76,45,17,88,metal,7);
+    vent(-20,14,99,7);
+    block(-21,-2,43,33,4,26,dark,5);
+    for(let k=0;k<3;k++)circuit(-16,-1,30+k*7,true);
+    const head=54+pulse*5;
+    block(-12,3,24,19,11,head,gunmetal,3);
+    strut(p(1,13,88),p(1,13,head+10),12);
+    line([p(1,12,head+2),p(1,12,52)],a,2.5);
+    lamp(...p(10,17,53),3.2);
+    for(const x of [-29,30])bolt(...p(x,14,106));break;
+  }
+  case 4: { // Optical extractor focuses multiple heads on a quartz cluster.
+    dock(122,98);
+    block(-47,-38,94,77,5,12,gunmetal,10);
+    plate(-27,-22,54,49,18,'#3c4259');
+    for(const [x,y,h] of [[-15,-9,51],[3,-7,78],[24,1,44],[-1,18,36]])shard(x,y,h,12,18);
+    for(const [x,y,dx] of [[-37,-24,14],[35,-24,-14],[-36,28,14]]){
+      block(x-7,y-7,14,14,25,17,metal,3);
+      block(x-9,y-7,18,16,7,40,gunmetal,4);
+      const emitter=p(x+dx*.44,y,44);
+      lamp(...emitter,2.2);line([emitter,p(3,3,55)],a+'9c',1.25);
+    }
+    break;
+  }
+  case 5: { // Individually seated charge cells and a shared cooling manifold.
+    dock(116,93);
+    block(-47,-29,94,57,15,12,gunmetal,8);
+    block(-45,-28,90,15,49,27,metal,6);
+    for(let n=0;n<4;n++){
+      const x=-35+n*23;
+      block(x-7,-11,15,33,38,27,metal,4);
+      block(x-4,-4,9,18,2,65,copper,2);
+      front(x-4,22,57,8,24);
+      front(x-2,22,47+Math.sin(t*2+n)*5,4,11,a);
+      bolt(...p(x,19,65));
+    }
+    for(let n=0;n<3;n++)vent(-37+n*27,28,23,4);
+    break;
+  }
+  case 6: { // Three interface arms route signals into a shielded neural core.
+    dock(110,97);
+    block(-41,-33,82,66,15,12,gunmetal,8);
+    block(-16,-14,31,29,59,27,metal,7);
+    block(-12,-10,23,21,5,86,glass,4);
+    for(const [x,y,z] of [[-31,-24,68],[33,-15,75],[9,27,58]]){
+      const u=p(0,0,58),v=p(x,y,z);
+      cable([u,v],false);
+      block(x-9,y-8,18,16,10,z-5,metal,4);
+      plate(x-5,y-4,10,8,z+5,'#4d737e');
+      lamp(...p(x,y,z+6),2.5);
+    }
+    front(-7,15,73,14,23);lamp(...p(0,16,62),2.5+pulse*.45);
+    vent(-27,33,23);break;
+  }
+  case 7: { // Brine ponds share a visible pumping station.
+    dock(133,105);
+    block(-16,-38,30,25,26,12,metal,6);
+    block(-11,-33,20,14,6,38,glass,3);
+    for(const [x,y] of [[-54,-4],[7,2]]){
+      block(x,y,43,36,8,12,metal,7);
+      plate(x+4,y+4,35,28,21,'#548375');
+      for(let n=0;n<3;n++)line([p(x+8,y+8+n*7,22),p(x+34+pulse*3,y+8+n*7,22)],a+'97',1.05);
+      cable([p(-1,-18,42),p(x+21,y-6,42),p(x+21,y+12,23)]);
+      bolt(...p(x+5,y+30,21));
+    }
+    break;
+  }
+  case 8: { // Horizontal pressure vessel on two structural saddles.
+    dock(127,90);
+    for(const x of [-40,25])block(x,-17,13,43,21,12,gunmetal,4);
+    const left=p(-45,2,47),right=p(44,2,47);
+    const [lx,ly]=left,[rx,ry]=right;
+    poly([[lx,ly-22],[rx,ry-22],[rx,ry+22],[lx,ly+22]],'#7c8897','#596779');
+    ellipse(lx,ly,12,22,'#acafb1','#7a8798');
+    ellipse(rx,ry,12,22,'#667588','#9da8b1');
+    ellipse(rx,ry,7,12,'#353f55','#a0a7b0');
+    for(const x of [-27,25]){
+      const [u,v]=p(x,2,47);
+      line([[u-2,v-22],[u+4,v-15],[u+4,v+17],[u-2,v+22]],'#c1c6ca',4);
+    }
+    cable([[rx+6,ry],[rx+14,ry+4],[rx+9,ry+27],p(42,22,16)]);
+    lamp(rx+5,ry,2.4);vent(-15,26,24,5);break;
+  }
+  case 9: { // Captive cutting head machines a rocket truss inside an inspection bay.
+    dock(122,96);
+    block(-48,-34,96,66,14,12,gunmetal,8);
+    block(-42,-33,84,21,37,26,metal,6);
+    block(-42,-12,18,40,35,26,metal,5);
+    block(25,-12,17,40,35,26,metal,5);
+    block(-41,-29,83,27,10,61,metal,5);
+    for(let n=0;n<3;n++){
+      const x=-19+n*14;
+      strut(p(x,-2,34),p(x+13,17,37),4);
+    }
+    strut(p(-22,5,49),p(25,5,49),7);
+    const x=1+pulse*18;
+    block(x-5,2,9,10,10,46,gunmetal,2);
+    line([p(x,8,45),p(x,8,36)],a,2);
+    lamp(...p(x,8,36),2.2);vent(28,27,54,3);break;
+  }
+  case 10: { // Two panel rails meet at a satellite held in a docking cradle.
+    dock(119,94);
+    block(-40,-20,79,43,12,12,gunmetal,7);
+    block(-15,-12,30,25,36,24,metal,5);
+    block(-10,-8,20,17,18,60,metal,4);
+    for(const x of [-52,12]){
+      strut(p(0,0,61),p(x+19,0,61),5);
+      block(x,-11,41,23,4,60,gunmetal,3);
+      for(let k=0;k<5;k++)plate(x+3+k*7,-8,5.4,17,65,'#536fa9');
+    }
+    strut(p(1,-1,78),p(2,-1,93),4);
+    lamp(...p(2,-1,94),2.2);
+    for(const x of [-31,31])bolt(...p(x,18,25));break;
+  }
+  case 11: { // Thick gimbal and bolted mount support a tilted observation dish.
+    dock(102,90);
+    block(-31,-22,62,47,19,12,gunmetal,8);
+    block(-15,-13,30,29,29,31,metal,4);
+    strut(p(0,1,38),p(0,2,62),17);
+    g.save();g.translate(...p(0,1,75));g.rotate(-.27);
+    poly([[-47,-4],[-39,9],[-27,20],[0,26],[28,20],[43,7],[49,-4]],'#8b9ba8');
+    ellipse(1,-4,48,15,'#506777','#d5d9d6',2);
+    ellipse(1,-3,38,10,'#354b60','#8bacb4');
+    strut([-14,1],[9,-24],4);lamp(9,-24,2.5);
+    g.restore();
+    vent(-20,25,26,5);break;
+  }
+  case 12: { // A central research hub joins two smaller laboratory modules.
+    dock(133,102);
+    block(-55,-26,43,46,25,12,metal,9);
+    block(16,-30,37,48,25,12,metal,8);
+    block(-27,-34,53,55,44,12,metal,9);
+    block(-21,-28,41,41,8,56,gunmetal,7);
+    plate(-14,-21,27,27,65,'#55727e');
+    front(-20,21,48,39,13,glass[1]);
+    for(let n=0;n<5;n++)lamp(...p(-15+n*7,21,42),1.4);
+    vent(-50,20,32,6);vent(23,18,31,5);
+    cable([p(-47,-7,39),p(-33,-7,39),p(-22,-7,48)],false);
+    cable([p(46,-8,39),p(34,-8,39),p(23,-8,48)],false);
+    break;
+  }
+  case 13: { // Integrated containment arch and a sealed quantum well.
+    dock(112,97);
+    block(-42,-31,86,62,17,12,gunmetal,9);
+    drum(0,0,29,34,8,'#8894a4','#394561');
+    const [x,y]=p(0,0,65);
+    const arc=(r,ry,start,end,color,w)=>{
+      g.beginPath();g.ellipse(x,y,r,ry,-.24,start,end);
+      g.strokeStyle=color;g.lineWidth=w;g.stroke();
+    };
+    for(const [dx,dy] of [[-29,23],[30,25]])strut([x+dx,y+dy],[x+dx*.9,y+44],12);
+    arc(34,40,-.2,3.01,'#334156',14);arc(34,40,3.18,5.97,'#334156',14);
+    arc(34,40,-.2,3.01,'#a9a4b8',9);arc(34,40,3.18,5.97,'#a9a4b8',9);
+    arc(34,40,3.35,5.84,'#e0c2e9',1.4);
+    line([[x-12,y+30],[x,y+pulse*4],[x+15,y+30]],a+'9f',1.4);lamp(x,y+pulse*4,5.5);
+    vent(-18,31,26,6);break;
+  }
+  }
+}
+
+
+const $=id=>document.getElementById(id);
+const zones=[[1,1],[5,1],[1,5],[9,1],[9,5],[1,9],[5,9],[13,1],[13,5],[5,13],[9,13],[9,9],[13,9],[13,13]];
+const sprites=machines.map((_,id)=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=360;canvas.height=245;
+  drawMachine(canvas,id,.85);
+  const {data}=canvas.getContext('2d').getImageData(0,0,360,245);
+  let minX=360,maxX=0,minY=245,maxY=0;
+  for(let y=0;y<245;y++)for(let x=0;x<360;x++){
+    if(data[(y*360+x)*4+3]<36)continue;
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);
+    minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+  }
+  return {canvas,x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1,
+    baseWidth:id===0?235:([115,134,108,122,116,110,133,127,122,119,102,133,112][id-1]+[86,82,96,98,93,97,105,90,96,94,90,102,97][id-1])*.84};
+});
+function mapWidth(viewport){
+  const content=viewport-359;
+  return viewport>850?Math.max(1,Math.min((content-8)/1.85,content-338)):viewport-18;
+}
+function polygon(context,points,fill,stroke='#34434a'){
+  context.beginPath();
+  points.forEach(([x,y],id)=>id?context.lineTo(x,y):context.moveTo(x,y));
+  context.closePath();context.fillStyle=fill;context.fill();
+  context.lineWidth=.6;context.strokeStyle=stroke;context.stroke();
+}
+function sprite(context,id,x,y,width){
+  const s=sprites[id], scale=width/s.baseWidth, sw=s.w*scale, sh=s.h*scale;
+  context.drawImage(s.canvas,s.x,s.y,s.w,s.h,x-sw/2,y-sh,sw,sh);
+}
+function sky(context,w,h){
+  const paint=context.createLinearGradient(0,0,0,h);
+  paint.addColorStop(0,'#0b1425');paint.addColorStop(1,'#243444');
+  context.fillStyle=paint;context.fillRect(0,0,w,h);
+  for(let k=0;k<95;k++){
+    context.fillStyle=k%7===0?'#9db9d3':'#42566d';
+    context.fillRect((k*137.51)%w,(k*71.37)%h,k%7===0?2:1,1);
+  }
+}
+function drawMap(canvas,sector,labels){
+  const c=canvas.getContext('2d'),size=12+sector*2,scale=sector===3?17:20;
+  const point=(x,y)=>[450+(x-y)*scale,40+(x+y)*scale*.52];
+  sky(c,900,430);
+  for(let x=0;x<size;x++)for(let y=0;y<size;y++){
+    const road=x%4===0||y%4===0;
+    polygon(c,[point(x,y),point(x+1,y),point(x+1,y+1),point(x,y+1)],
+      road?'#59666c':[['#46545a','#4d5a60'],['#4b5651','#535e57'],['#51505d','#595865']][sector-1][(x*13+y*7)%2]);
+    if(road&&(x+y)%2===0){const [u,v]=point(x+.5,y+.5);c.fillStyle='#92a7a7';c.fillRect(u,v,2,1);}
+  }
+  const visible=zones.map(([x,y],id)=>({x,y,id})).filter(({id})=>machines[id][2]<=sector);
+  visible.sort((a,b)=>a.x+a.y-b.x-b.y);
+  c.imageSmoothingQuality='high';
+  for(const {x,y,id} of visible){
+    const [u,v]=point(x+1.8,y+1.8);
+    sprite(c,id,u,v,3.6*scale);
+  }
+  if(labels){
+    c.font='600 13px system-ui';c.textAlign='center';c.textBaseline='middle';
+    for(const {x,y,id} of visible){
+      const [u,v]=point(x+1.8,y+1.8),label=machines[id][0],w=c.measureText(label).width+10;
+      c.fillStyle='#101824e8';c.fillRect(u-w/2,v+6,w,17);
+      c.fillStyle='#f0f3f5';c.fillText(label,u,v+14.5);
+    }
+  }
+}
+function render(){
+  const viewport=Number($('viewport').value)||innerWidth;
+  const zoom=Number($('zoom').value),sector=Number($('sector').value),labels=$('labels').checked;
+  const width=mapWidth(viewport),ratio=width/900*zoom;
+  const map=$('map');
+  map.style.width=(width*zoom)+'px';
+  drawMap(map,sector,labels);
+  const standard=72*ratio, late=61.2*ratio;
+  $('measure').textContent='Fenster '+viewport+' px · Kartenbreite '+Math.round(width*zoom)+' px · Maschinenfundament ca. '+
+    Math.round(standard)+' px (Sektor 1–2) / '+Math.round(late)+' px (Sektor 3)';
+  $('models').querySelectorAll('figure').forEach((figure,id)=>{
+    const canvas=figure.querySelector('canvas'),foot=(machines[id][2]===3?late:standard);
+    const w=Math.ceil(foot*1.35+6),h=Math.ceil(foot*1.2+6),dpr=window.devicePixelRatio||1;
+    canvas.style.width=w+'px';canvas.style.height=h+'px';canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(h*dpr);
+    const c=canvas.getContext('2d');c.scale(dpr,dpr);c.imageSmoothingQuality='high';
+    polygon(c,[[w/2-foot/2,h-15],[w/2,h-15-foot*.26],[w/2+foot/2,h-15],[w/2,h-15+foot*.26]],'#53606a');
+    sprite(c,id,w/2,h-15+foot*.12,foot);
+    figure.querySelector('figcaption').textContent=labels?machines[id][0]:'Maschine '+String(id+1).padStart(2,'0');
+  });
+}
+$('models').innerHTML=machines.map(()=>'<figure><canvas aria-hidden="true"></canvas><figcaption></figcaption></figure>').join('');
+document.querySelector('.controls').addEventListener('change',render);
+window.addEventListener('resize',render);
+render();
+
+</script></body></html>
