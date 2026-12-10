@@ -6,3 +6,4 @@
 - Keine Änderung am eigentlichen Spiel während der Designphase.
 - Expeditionen: Variante C (Kommandozentrale) vorläufig freigegeben. Vorschau in `expedition-ui-preview.html`.
 - Sektorziele: Variante C (Sektorroute) vorläufig freigegeben. Vorschau in `sector-goals-preview.html`.
+- Maschinengalerie: Alle 14 Modelle nach der Prüfung in Kartengröße vorläufig freigegeben. Verbindlicher Vorschau-Stand in `alien-machines.html`; Maßstabsprobe in `maschinen-kartenmassstab.html`. Einbau ins Spiel steht aus.
