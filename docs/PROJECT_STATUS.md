@@ -1,12 +1,12 @@
 # Projekt- und Prüfstand
 
-> **Phase 2 · Zur Übernahme freigegeben am 11. Dezember 2026.** Der Pull Request liegt zur unabhängigen Kontrolle vor. Die Freigabe zur Übernahme umfasst keinen Merge.
+> **Phase 2 abgeschlossen.** [PR #3](https://github.com/dielujin/nexus-factory/pull/3) wurde am 11. Dezember 2026 gemergt. Archivierung, Bereinigung und Funktionsprüfung sind im gemeinsamen Konsolidierungs-PR zusammengefasst.
 
 **Maßgeblich für** den technischen Iststand und die Reichweite der bisherigen Prüfungen. Die Konzeptfreigaben stehen in [DECISIONS](DECISIONS.md).
 
 ## Dokumentationsübernahme
 
-Die Übernahme des korrigierten Pakets mit elf Dokumenten ist seit dem 11. Dezember 2026 genehmigt. Der Phase-2-Pull-Request dient der unabhängigen Kontrolle. Der nachfolgende Referenzstand ist zugleich die geprüfte Basis der Übernahme. Konzeptstatus, Implementierungsstand und Laufzeitprüfung bleiben getrennt.
+Die Übernahme des korrigierten Pakets mit elf Dokumenten ist seit dem 11. Dezember 2026 genehmigt. PR #3 wurde unabhängig geprüft und nach ausdrücklicher Freigabe gemergt. Der [Phase-2-Mergecommit](https://github.com/dielujin/nexus-factory/commit/fe7aa1417aea089a33a2277cc6426ec82fd7ed19) enthält 72 Dateien. Der nachfolgende Phase-1-Referenzstand bleibt als Prüfbeleg erhalten. Konzeptstatus, Implementierungsstand und Laufzeitprüfung bleiben getrennt.
 
 ## Referenzstand
 
@@ -24,6 +24,10 @@ Die Übernahme des korrigierten Pakets mit elf Dokumenten ist seit dem 11. Dezem
 
 ## Historischer Prototyp und Tests
 
-Die bestehende v0.22-Einstiegsdatei bleibt am aktuellen Pfad. Ihre Archivierung setzt die gesonderte Phase-3-Freigabe voraus. **Implementiert und statisch geprüft:** Export erstellt einen JSON-Spielstand als Text. Import liest den Spielstandtext und validiert die Version und Daten. Die Bestandsfunktionen stammen aus einer ausdrücklichen historischen Freigabe. Die Quellprüfung belegt keine Laufzeitabnahme und keine Migration in das Zielspiel. [Spielstandanforderung](GAME_DESIGN.md#spielstandfunktionen) · [Speicherlogik v0.22](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/index.html#L69-L72)
+Der gemeinsame Konsolidierungs-PR enthält den bytegleichen Prototyp unter [archive/v0.22/index.html](../archive/v0.22/index.html). Die temporäre Übersicht verbindet das Altspiel mit beiden aktiven Laboren. Die früheren Vorschauen sind über das [Archivverzeichnis](../archive/README.md) am Basiscommit erreichbar. **Implementiert und statisch geprüft:** Export erstellt einen JSON-Spielstand als Text. Import liest den Spielstandtext und validiert die Version und Daten. Die Bestandsfunktionen stammen aus einer ausdrücklichen historischen Freigabe. Die Quellprüfung belegt keine Laufzeitabnahme und keine Migration in das Zielspiel. [Spielstandanforderung](GAME_DESIGN.md#spielstandfunktionen) · [Speicherlogik v0.22](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/index.html#L69-L72)
 
 Der Spielstand ist an numerische Katalogindizes, Arrays fester Länge und bekannte Forschungs-IDs gekoppelt. Die dokumentierte technische Prüfung belegt den Inhalt des referenzierten Git-Stands. Live-Auslieferung, Pixelvergleich, Transparenz, Browserkompatibilität und Laufzeitmessungen wurden in Phase 1 nicht erneut getestet.
+
+## Veröffentlichungsstand
+
+GitHub Actions meldet für den Phase-2-Mergecommit einen [erfolgreichen Pages-Build mit Deployment](https://github.com/dielujin/nexus-factory/actions/runs/48844639777). Bei der Merge-Freigabe ist die mögliche automatische Pages-Veröffentlichung zu berücksichtigen. Vercel-Anbindung, Domains und Zugriffseinstellungen sind unbestätigt.

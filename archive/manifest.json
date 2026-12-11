@@ -1,0 +1,267 @@
+{
+  "baselineCommit": "fe7aa1417aea089a33a2277cc6426ec82fd7ed19",
+  "baselineTree": "1ef2a5cfb9e199053fdbb540d683610d899d74cd",
+  "proposedTag": "archive/v0.22-phase-3-baseline",
+  "historicalGame": {
+    "path": "index.html",
+    "blob": "b7a757728fabc06a49807bd97acc32f137291943",
+    "localPath": "archive/v0.22/index.html",
+    "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/index.html"
+  },
+  "githubOnly": [
+    {
+      "path": "alien-machines.html",
+      "blob": "8f9623166f77a69b097da1ebe81b884c52b0d2f9",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/alien-machines.html"
+    },
+    {
+      "path": "design-preview.html",
+      "blob": "4dd77b8e4803824e2599dc8d2c6b9ebd7df76cc2",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/design-preview.html"
+    },
+    {
+      "path": "expedition-ui-preview.html",
+      "blob": "57b93fd6e59046ec8952a69cb9875f3c7654e851",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/expedition-ui-preview.html"
+    },
+    {
+      "path": "export-ui-preview.html",
+      "blob": "f5ae139c1936a56722a034b07d43907b645f040c",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/export-ui-preview.html"
+    },
+    {
+      "path": "machine-ui-preview.html",
+      "blob": "7bf000955b27347bf787a0df798c392e3c07439a",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/machine-ui-preview.html"
+    },
+    {
+      "path": "maschinen-kartenmassstab.html",
+      "blob": "aae25a485ff5b7a8d850ba49ac94fb83c4310ac6",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/maschinen-kartenmassstab.html"
+    },
+    {
+      "path": "plasmabohrer-preview.html",
+      "blob": "71e4c4bb37110797c2bcf1f175127d182ef86cd3",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/plasmabohrer-preview.html"
+    },
+    {
+      "path": "research-ui-preview.html",
+      "blob": "e46111126ab924f457661ede4b34f1efa00da2d4",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/research-ui-preview.html"
+    },
+    {
+      "path": "sector-goals-preview.html",
+      "blob": "7cff64b104832ae812365254a8912e4aad34af22",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/sector-goals-preview.html"
+    },
+    {
+      "path": "staff-ui-preview.html",
+      "blob": "01f9ae7c2547b2ace865aab90b2182d0a1bb4487",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/staff-ui-preview.html"
+    },
+    {
+      "path": "ui-preview.html",
+      "blob": "6fd6d030168288b06ba61eb9ac07a08ced3c621a",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/ui-preview.html"
+    },
+    {
+      "path": "DESIGN_NOTES.md",
+      "blob": "ba00de32a088830c87f771c79d082a6f3c7ca3bf",
+      "source": "https://github.com/dielujin/nexus-factory/blob/fe7aa1417aea089a33a2277cc6426ec82fd7ed19/DESIGN_NOTES.md"
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "assets/machines/chemiewerk.png",
+      "blob": "25ff2cb8180eef6f38fb95de32c065347b1b7e7d"
+    },
+    {
+      "path": "assets/machines/chemiewerk.webp",
+      "blob": "14406a50e00e5f14c740c43f11b8759d4b4445d7"
+    },
+    {
+      "path": "assets/machines/elektrolytfabrik.png",
+      "blob": "1102980c674f243466a0b3f52244129972826ad7"
+    },
+    {
+      "path": "assets/machines/elektrolytfabrik.webp",
+      "blob": "89e3d4b4dd3e700a3f1cb90f2b7729375fe86ec1"
+    },
+    {
+      "path": "assets/machines/forschungslabor.png",
+      "blob": "02fbde57fd0ef87c9b66046f3ce1890001276d7a"
+    },
+    {
+      "path": "assets/machines/forschungslabor.webp",
+      "blob": "6e58f6d4fa3dc2b0a7472c9d770da159f8722b32"
+    },
+    {
+      "path": "assets/machines/induktionsofen.png",
+      "blob": "28f808744d4e7eb4b397fc458c4dc1ba60b95219"
+    },
+    {
+      "path": "assets/machines/induktionsofen.webp",
+      "blob": "e89f2c41b5082bbceac53bb8c089aa3dbb50f2f0"
+    },
+    {
+      "path": "assets/machines/kernassembler.png",
+      "blob": "a492eaecb0f486e2d2eab31b278f222b58d439d9"
+    },
+    {
+      "path": "assets/machines/kernassembler.webp",
+      "blob": "e873f62ec9968a49fa52d14539502db7da1a358e"
+    },
+    {
+      "path": "assets/machines/kristallextraktor.png",
+      "blob": "8f0df7b1495f9cc50bea3e577849144f88f4bbd6"
+    },
+    {
+      "path": "assets/machines/kristallextraktor.webp",
+      "blob": "9dd93a6b2c20757a7ad431fe36653df1c8ef9e01"
+    },
+    {
+      "path": "assets/machines/kristallraffinerie.png",
+      "blob": "62a5ac40cf7ec84a74927e917db4308b56004e1b"
+    },
+    {
+      "path": "assets/machines/kristallraffinerie.webp",
+      "blob": "a288dea288a62870c07b4eb95c7407f324f80dcb"
+    },
+    {
+      "path": "assets/machines/lithiumfoerderer.png",
+      "blob": "898c377ddfbf31f1c16d1e5c7d85e81906a1c202"
+    },
+    {
+      "path": "assets/machines/lithiumfoerderer.webp",
+      "blob": "97a1ac5d4678f12252d97116d68ef0044e161183"
+    },
+    {
+      "path": "assets/machines/plasmabohrer.png",
+      "blob": "f05bd753dc20fbbfe9083b50c281ac15e6dcd6dd"
+    },
+    {
+      "path": "assets/machines/plasmabohrer.webp",
+      "blob": "d075d40558dca4d944e84dc1c386fa3734c4510e"
+    },
+    {
+      "path": "assets/machines/plattenpresse.png",
+      "blob": "eb276a3d51433d4b6abb6ea4f4beed6fb7ce69ec"
+    },
+    {
+      "path": "assets/machines/plattenpresse.webp",
+      "blob": "6f4624f47781c1a595dfe8ea196e47bebc2d3cf3"
+    },
+    {
+      "path": "assets/materials/elektrolyt.png",
+      "blob": "c86aed0a5e6a8134d211fe1efea2a8315caf9ebf"
+    },
+    {
+      "path": "assets/materials/elektrolyt.webp",
+      "blob": "df02a4adab2963df70eabffc05337570986606fa"
+    },
+    {
+      "path": "assets/materials/energiekerne.png",
+      "blob": "99ab67c5b07b67c320488433a3445eb304a1c6c1"
+    },
+    {
+      "path": "assets/materials/energiekerne.webp",
+      "blob": "ed42f6c62fdb3b58cfd42c79c53d9c1abfe87317"
+    },
+    {
+      "path": "assets/materials/lithiumerz.png",
+      "blob": "872bd0c556a357938c4dc80a9eb44bb1bf7ee72b"
+    },
+    {
+      "path": "assets/materials/lithiumerz.webp",
+      "blob": "e15ae72a17850769ce307697240321a9772989ad"
+    },
+    {
+      "path": "assets/materials/lithiumkonzentrat.png",
+      "blob": "542a7d8725e54ddad806c8876bd67ae166d2c827"
+    },
+    {
+      "path": "assets/materials/lithiumkonzentrat.webp",
+      "blob": "31290b463a3cca9d057a0f3626b95f25149bea88"
+    },
+    {
+      "path": "assets/materials/reinkristalle.png",
+      "blob": "dcdfa98bb51f74b5e361011baa794c6475e68980"
+    },
+    {
+      "path": "assets/materials/reinkristalle.webp",
+      "blob": "4e96a0e223aab1f1ffb311d2821024a0ad26c516"
+    },
+    {
+      "path": "assets/materials/rohkristalle.png",
+      "blob": "c9404de6cac0d4204c7fa78223028d1124e418b1"
+    },
+    {
+      "path": "assets/materials/rohkristalle.webp",
+      "blob": "5a906edb34ee0829c2842fb21448b2ba24aecc70"
+    },
+    {
+      "path": "assets/materials/titanbarren.png",
+      "blob": "e2856c840d451d5d730c3bf4aad6741d93dd16c9"
+    },
+    {
+      "path": "assets/materials/titanbarren.webp",
+      "blob": "76fb921693e69c4c7f92f4ba46a674a7672f0e6f"
+    },
+    {
+      "path": "assets/materials/titanerz.png",
+      "blob": "de02524c3dfccd439c68ed568b5ed45e589e9847"
+    },
+    {
+      "path": "assets/materials/titanerz.webp",
+      "blob": "c69ee8cf674f3e2adfaeb00ea39fd97ac2a16dbf"
+    },
+    {
+      "path": "assets/materials/titanplatten.png",
+      "blob": "d2cc176132287b28a0f67362d113521c2e01a830"
+    },
+    {
+      "path": "assets/materials/titanplatten.webp",
+      "blob": "ec4e74063278335335222ca1a4421b37801c465b"
+    },
+    {
+      "path": "assets/world/grundgelaende.png",
+      "blob": "20ecb2bd3e8fbce6271f6dcfd1597d1b38963526"
+    },
+    {
+      "path": "assets/world/grundgelaende.webp",
+      "blob": "5a1ef74aaa5f54b05a77c8c23a0f7a6b17fd3c70"
+    },
+    {
+      "path": "assets/world/koloniezentrale.png",
+      "blob": "0559c4efb7fd7484e99dd4a8fd2ebbba2a48ad84"
+    },
+    {
+      "path": "assets/world/koloniezentrale.webp",
+      "blob": "16170a8fd0092c6d3110a88b0787b5d0e64b9f66"
+    },
+    {
+      "path": "MACHINE_LAB.md",
+      "blob": "55dc019b25b6b2b65a2938cd8787b611441ad0a2"
+    },
+    {
+      "path": "MATERIAL_PREVIEW.md",
+      "blob": "dd7e787e385fa34d605ef2e3255c232ab02d3ef8"
+    },
+    {
+      "path": "machine-lab.css",
+      "blob": "41340378e91b77f5a555c481d7f5761f93fcafbf"
+    },
+    {
+      "path": "machine-lab.html",
+      "blob": "6c673a45f595f356b0637c5f826cdea0214ef5ec"
+    },
+    {
+      "path": "machine-lab.js",
+      "blob": "f76b70be0ec12cd4ee1fb92aaaadd2fb7564a94a"
+    },
+    {
+      "path": "material-preview.html",
+      "blob": "a2c42f4a4bcb073d00b73cae6e37eb4610e70c05"
+    }
+  ]
+}

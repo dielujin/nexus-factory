@@ -1,6 +1,6 @@
 # Entscheidungsregister und Originalquellen
 
-> **Phase 2 · Zur Übernahme freigegeben am 11. Dezember 2026.** Der Pull Request liegt zur unabhängigen Kontrolle vor. Die Freigabe zur Übernahme umfasst keinen Merge.
+> **Phase 2 abgeschlossen.** [PR #3](https://github.com/dielujin/nexus-factory/pull/3) wurde am 11. Dezember 2026 gemergt. Archivierung, Bereinigung und Funktionsprüfung sind im gemeinsamen Konsolidierungs-PR zusammengefasst.
 
 Dieses Register ordnet jede maßgebliche Entscheidung dem Fachdokument und dem ursprünglichen Beleg zu. Die UUID benennt den Nutzerturn im [Nexus Chat](chatgpt-conversation://6b19ebc2-73e0-83ed-8054-a7ed89136e7f). Der Text vor der UUID ist ein Suchanker aus der Nachricht oder eine kurze Beschreibung. Bei knappen Zustimmungen enthält der umgebende Gesprächsabschnitt den bestätigten Vorschlag. Für Phase 2 stammt die Beauftragung aus der Nachricht unmittelbar nach dem akzeptierten Phase-1-Bericht im aktuellen Chat.
 
@@ -81,7 +81,7 @@ Freigabe, Implementierung und Prüfung können gleichzeitig verschiedene Ausprä
 
 ## Konsolidierungsfreigabe
 
-Die Projektinhaberin hat den Phase-1-Prüfbericht angenommen und anschließend die elf Entwürfe samt Korrekturlauf beauftragt. Am 11. Dezember 2026 hat sie im Auftrag „NEXUS Factory – Abschluss Phase 2“ ausdrücklich die Übernahme der elf Dateien aus `NEXUS-Phase-2-Korrekturlauf.zip` auf `docs/consolidation-phase-2` und die Erstellung eines Pull Requests genehmigt. Abgeglichen wurde `main` auf `03fe99b7d7adf5173457a54c10a3fa5c51f377d3`. Der finale PR-Diff geht zur unabhängigen Qualitätskontrolle. Diese Freigabe umfasst keinen Merge und keine Veröffentlichung. Die Archivierung von v0.22 ist einer gesonderten Phase-3-Freigabe vorbehalten. Die späteren Phasen in der [Roadmap](ROADMAP.md) sind Ablaufvorschläge.
+Die Projektinhaberin hat den Phase-1-Prüfbericht angenommen und anschließend die elf Entwürfe samt Korrekturlauf beauftragt. Am 11. Dezember 2026 hat sie im Auftrag „NEXUS Factory – Abschluss Phase 2“ ausdrücklich die Übernahme der elf Dateien aus `NEXUS-Phase-2-Korrekturlauf.zip` auf `docs/consolidation-phase-2` und die Erstellung eines Pull Requests genehmigt. Abgeglichen wurde `main` auf `03fe99b7d7adf5173457a54c10a3fa5c51f377d3`. Anschließend wurde der finale PR-Diff unabhängig geprüft. Diese Freigabe umfasst keinen Merge und keine Veröffentlichung. Der Merge erhielt später eine eigene ausdrückliche Freigabe und ist über PR #3 dokumentiert. Die späteren Phasen in der [Roadmap](ROADMAP.md) sind Ablaufvorschläge.
 
 ## Korrekturlauf der Phase 2
 
@@ -89,3 +89,7 @@ Die Projektinhaberin hat den Phase-1-Prüfbericht angenommen und anschließend d
 |---|---|---|
 | W01 | Der aktuelle Korrekturauftrag bestätigt die Zuständigkeiten und Grenzen. Der frühere Umgebungsvergleich erläutert die Rollen (fddd252a-46e8-4eb3-889f-961bbeaa1225). Der Animationsauftrag enthält die technischen Branch-, PR-, Kosten- und Veröffentlichungsgrenzen (bf010a7a-d0e4-42fb-84c8-eb1bd6570727). Die Merge-Freigaben für die zwei Labore wurden einzeln erteilt, siehe V02 und V04. | [AGENTS](../AGENTS.md#zuständigkeiten) |
 | W02 | Der aktuelle Korrekturauftrag bestätigt die Entwicklungsreihenfolge. Der frühere Plan führt Porträts (11.5), Animation (11.6) und UI (11.7) im Antwortturn zur Ökonomie-Freigabe (8ef8e1a0-770c-4cfe-a6d7-2649e1eaa58f). Die technische Vorplanung darf früher beginnen. | [ROADMAP](ROADMAP.md#verbindliche-entwicklungsreihenfolge) |
+
+## Gemeinsamer Konsolidierungsabschluss
+
+Die Projektinhaberin hat Archivierung, Bereinigung und kurze Funktionsprüfung in einem gemeinsamen Pull Request beauftragt. v0.22 bleibt als einzige spielbare historische Seite erhalten. Die alten Vorschauen und Designnotizen werden über den [Basiscommit und das Referenzmanifest](../archive/README.md) erschlossen. Die Hauptseite wird zur temporären Projektübersicht. Ein zusätzlicher Git-Tag ist vorgesehen. Beide aktiven Labore und alle 42 Bilddateien bleiben bytegleich. Historisches und zukünftiges Spiel verwenden getrennte Schlüssel. Die Migration ist zurückgestellt. Quelle ist der [Nexus Chat](chatgpt-conversation://6b19ebc2-73e0-83ed-8054-a7ed89136e7f) sowie der anschließende Auftrag zum gemeinsamen Abschluss im Work-Chat.

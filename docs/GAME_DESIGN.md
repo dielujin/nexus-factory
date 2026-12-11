@@ -1,6 +1,6 @@
 # Spielprinzip und Umfang
 
-> **Phase 2 · Zur Übernahme freigegeben am 11. Dezember 2026.** Der Pull Request liegt zur unabhängigen Kontrolle vor. Die Freigabe zur Übernahme umfasst keinen Merge.
+> **Phase 2 abgeschlossen.** [PR #3](https://github.com/dielujin/nexus-factory/pull/3) wurde am 11. Dezember 2026 gemergt. Archivierung, Bereinigung und Funktionsprüfung sind im gemeinsamen Konsolidierungs-PR zusammengefasst.
 
 **Maßgeblich für** Kernschleife, Einstieg und Umfang des Zielspiels. [Belege G01–G03](DECISIONS.md#spiel-und-einstieg)
 
@@ -13,7 +13,7 @@
 
 ## Spielstandfunktionen
 
-**Historisch ausdrücklich freigegeben und implementiert.** Der Auftrag zu v0.13 nennt Spielstandexport und -import ausdrücklich. Beide Funktionen sind im historischen Prototyp v0.22 vorhanden. Halte Export und Import als freigegebene Bestandsfunktionen bei der Planung des Zielspiels fest. Eine erneute ausdrückliche Ziel-Freigabe nach dem Umbauentscheid ist im zugänglichen Verlauf nicht belegt. [Beleg G04](DECISIONS.md#spiel-und-einstieg) · [Implementierungsstand](PROJECT_STATUS.md#historischer-prototyp-und-tests)
+**Historisch ausdrücklich freigegeben und implementiert.** Der Auftrag zu v0.13 nennt Spielstandexport und -import ausdrücklich. Beide Funktionen sind im historischen Prototyp v0.22 vorhanden. Halte Export und Import als freigegebene Bestandsfunktionen bei der Planung des Zielspiels fest. Für das Zielspiel sind ein vom historischen Schlüssel `nexus-factory-018` getrennter Speicherschlüssel und eine vorerst zurückgestellte Migration beschlossen. Konkreter Schlüsselname, Zielschema und Zielfreigabe von Export und Import sind offen. [Beleg G04](DECISIONS.md#spiel-und-einstieg) · [Implementierungsstand](PROJECT_STATUS.md#historischer-prototyp-und-tests)
 
 **Offen.** Zielformat, Importregeln des umgebauten Spiels und die Migration historischer v0.22-Spielstände. Die frühere Freigabe eines Exports und Imports legt keine Kompatibilitäts- oder Migrationszusage für das neue Datenmodell fest.
 
