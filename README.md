@@ -1,38 +1,20 @@
-# NEXUS // FACTORY
+# NEXUS Factory
 
-Deutschsprachiges Idle-Fabrik- und Weltraumspiel für den Browser. Das spielbare Hauptspiel auf `main` ist **Version 0.22**. Die freigegebene Terraforming-Kolonie und die neuen Materialgrafiken sind als eigenständige Vorschauen verfügbar. Ihre Integration in das Hauptspiel steht aus.
+> **Phase 2 · Zur Übernahme freigegeben am 11. Dezember 2026.** Der Pull Request liegt zur unabhängigen Kontrolle vor. Die Freigabe zur Übernahme umfasst keinen Merge.
 
-## Einstieg
+Deutschsprachiges Idle-Fabrikspiel für den Browser. Die Kolonie baut drei Produktionszweige auf, automatisiert Maschinen mit individuellen Mitarbeitern und erschließt weitere Möglichkeiten durch Forschung.
 
-| Bereich | Öffnen | Stand |
-| --- | --- | --- |
-| Hauptspiel | [Spielen](https://dielujin.github.io/nexus-factory/) · [Quellcode](index.html) | Spielbarer Prototyp mit Produktion, Personal, Forschung, Handel, Energie, Raumfahrt, Sektoraufgaben und Expeditionen |
-| Maschinenlabor | [Vorschau](https://dielujin.github.io/nexus-factory/machine-lab.html) · [Dokumentation](MACHINE_LAB.md) | Freigegebene Kolonie mit zehn Maschinen, separater Koloniezentrale, Kartensteuerung und testbaren Gebäudestatus |
-| Materiallabor | [Vorschau](https://dielujin.github.io/nexus-factory/material-preview.html) · [Dokumentation](MATERIAL_PREVIEW.md) | Neun freigegebene Produktionssymbole und das bestehende Forschungs-SVG. Anzeige bei 24, 32, 48 und 96 Pixeln mit PNG/WebP-Vergleich |
+Referenz für den technischen Iststand ist [main auf 03fe99b](https://github.com/dielujin/nexus-factory/commit/03fe99b7d7adf5173457a54c10a3fa5c51f377d3).
 
-## Freigegebene Maschinen und Produktionsketten
+## Dokumentation und Einstieg
 
-| Industrie | Maschinen in Produktionsreihenfolge | Erzeugnisse in derselben Reihenfolge |
-| --- | --- | --- |
-| Metall | Plasmabohrer → Induktionsofen → Plattenpresse | Titanerz → Titanbarren → Titanplatten |
-| Kristall | Kristallextraktor → Kristallraffinerie → Kernassembler | Rohkristalle → Reinkristalle → Energiekerne |
-| Chemie | Lithiumförderer → Chemiewerk → Elektrolytfabrik | Lithiumerz → Lithiumkonzentrat → Elektrolyt |
-| Forschung | Forschungslabor | Forschungspunkte |
+- [Spielprinzip und Start](docs/GAME_DESIGN.md) · [Maschinen und Materialien](docs/MACHINES.md) · [Mitarbeiter](docs/EMPLOYEES.md)
+- [Wirtschaft und Offline-Fortschritt](docs/ECONOMY.md) · [Forschung](docs/RESEARCH.md) · [Grafik, Bedienung und Animation](docs/VISUAL_DESIGN.md)
+- [Entwicklungsreihenfolge](docs/ROADMAP.md) · [Freigaben und Quellen](docs/DECISIONS.md) · [Technischer Projektstand](docs/PROJECT_STATUS.md)
+- [Arbeitsregeln](AGENTS.md)
 
-Die Koloniezentrale ist das elfte Gebäude der Vorschau und zählt separat zu den zehn Maschinen. Im Spielstart-Testzustand des Labors ist der Plasmabohrer freigeschaltet. Die anderen Gebäude lassen sich über die Labortests freischalten. Diese Testzustände werden beim Neuladen zurückgesetzt.
+## Spielbarer Stand und freigegebene Vorschauen
 
-Die Grafiken liegen in [`assets/machines/`](assets/machines/), [`assets/world/`](assets/world/) und [`assets/materials/`](assets/materials/). Die Ordner enthalten unveränderte PNG-Originale und WebP-Versionen für die Vorschauen. Das Forschungspunkte-SVG ist in der [Materialvorschau](material-preview.html) eingebettet.
-
-## Weitere Entwürfe
-
-Die [Designnotizen](DESIGN_NOTES.md) halten die Entscheidungen und den Stand der weiteren Vorschauseiten fest. Dazu gehören die Hauptoberfläche, Exportstation, Expeditionen und Sektorziele. Frühere Maschinenstudien bleiben als Entwicklungsreferenz im Repository.
-
-## Lokal starten und Spielstände
-
-Das Projekt ist statisch und benötigt keinen Build-Prozess. Das Hauptspiel lässt sich über `index.html` lokal öffnen. Für die Vorschauen kann das Repository über einen statischen HTTP-Server bereitgestellt werden, zum Beispiel mit `python3 -m http.server 8000` im Repository-Wurzelverzeichnis.
-
-Das Hauptspiel speichert über `localStorage` im Browser und bietet Export und Import zur Sicherung. Spielstände werden nicht automatisch zwischen Geräten synchronisiert. Die Offline-Fortschrittsberechnung ist auf acht Stunden begrenzt.
-
-## Offene Arbeiten
-
-Die freigegebene Kolonie und die Materialgrafiken müssen noch ins Hauptspiel integriert werden. Für den Hauptspiel-Prototyp stehen ein vollständiger Browsertest und ein Balancing-Durchlauf aus. Die separaten Labore wurden gemäß ihrer jeweiligen Dokumentation geprüft.
+- [Historischer Prototyp v0.22](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/index.html) · Die bestehende Einstiegseite bleibt bis zur gesonderten Archivierungsfreigabe an ihrem Ort.
+- [Maschinenlabor](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/MACHINE_LAB.md) · Freigegebene Terraforming-Kolonie.
+- [Materiallabor](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/MATERIAL_PREVIEW.md) · Freigegebene Symbolbibliothek.
