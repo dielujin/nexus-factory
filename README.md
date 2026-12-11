@@ -1,10 +1,10 @@
 # NEXUS Factory
 
-> **Phase 2 · Zur Übernahme freigegeben am 11. Dezember 2026.** Der Pull Request liegt zur unabhängigen Kontrolle vor. Die Freigabe zur Übernahme umfasst keinen Merge.
+> **Phase 2 abgeschlossen.** [PR #3](https://github.com/dielujin/nexus-factory/pull/3) wurde am 11. Dezember 2026 gemergt. Archivierung, Bereinigung und Funktionsprüfung sind im gemeinsamen Konsolidierungs-PR zusammengefasst.
 
 Deutschsprachiges Idle-Fabrikspiel für den Browser. Die Kolonie baut drei Produktionszweige auf, automatisiert Maschinen mit individuellen Mitarbeitern und erschließt weitere Möglichkeiten durch Forschung.
 
-Referenz für den technischen Iststand ist [main auf 03fe99b](https://github.com/dielujin/nexus-factory/commit/03fe99b7d7adf5173457a54c10a3fa5c51f377d3).
+Der geprüfte Ausgangsstand ist [der Merge-Commit aus Phase 2](https://github.com/dielujin/nexus-factory/commit/fe7aa1417aea089a33a2277cc6426ec82fd7ed19).
 
 ## Dokumentation und Einstieg
 
@@ -13,8 +13,8 @@ Referenz für den technischen Iststand ist [main auf 03fe99b](https://github.com
 - [Entwicklungsreihenfolge](docs/ROADMAP.md) · [Freigaben und Quellen](docs/DECISIONS.md) · [Technischer Projektstand](docs/PROJECT_STATUS.md)
 - [Arbeitsregeln](AGENTS.md)
 
-## Spielbarer Stand und freigegebene Vorschauen
+## Einstiege
 
-- [Historischer Prototyp v0.22](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/index.html) · Die bestehende Einstiegseite bleibt bis zur gesonderten Archivierungsfreigabe an ihrem Ort.
-- [Maschinenlabor](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/MACHINE_LAB.md) · Freigegebene Terraforming-Kolonie.
-- [Materiallabor](https://github.com/dielujin/nexus-factory/blob/03fe99b7d7adf5173457a54c10a3fa5c51f377d3/MATERIAL_PREVIEW.md) · Freigegebene Symbolbibliothek.
+- [Temporäre Projektübersicht](index.html)
+- [Spielbarer Prototyp v0.22](archive/v0.22/index.html) und [historische GitHub-Quellen](archive/README.md)
+- [Maschinenlabor](MACHINE_LAB.md) · [Materiallabor](MATERIAL_PREVIEW.md)

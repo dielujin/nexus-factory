@@ -1,6 +1,6 @@
 # Grafik, Bedienung und Animation
 
-> **Phase 2 · Zur Übernahme freigegeben am 11. Dezember 2026.** Der Pull Request liegt zur unabhängigen Kontrolle vor. Die Freigabe zur Übernahme umfasst keinen Merge.
+> **Phase 2 abgeschlossen.** [PR #3](https://github.com/dielujin/nexus-factory/pull/3) wurde am 11. Dezember 2026 gemergt. Archivierung, Bereinigung und Funktionsprüfung sind im gemeinsamen Konsolidierungs-PR zusammengefasst.
 
 **Maßgeblich für** Koloniebild, Gebäudenavigation, Symbolreferenz und Animationskonzept. Die kanonischen Kataloge stehen in [MACHINES](MACHINES.md) und [EMPLOYEES](EMPLOYEES.md). [Belege V01–V08](DECISIONS.md#grafik-und-animation)
 
